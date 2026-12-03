@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="The Complete ADINCI Unified Ecosystem" data-asset-id="VIS-PILOT-001" data-template="pilot-ecosystem" data-stage="0" data-locale="en">
+  <defs>
+    <pattern id="eco-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2E8F0" stroke-width="0.7" />
+    </pattern>
+    <radialGradient id="eco-core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0066FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0066FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <rect width="960" height="540" fill="url(#eco-grid)" opacity="0.65" />
+  <g>
+    <path id="eco-link-ads" d="M 480 206 C 380 206, 310 175, 298 164" fill="none" stroke="#0066FF" stroke-width="2" class="adinci-dash-flow" opacity="0.8" />
+    <path id="eco-link-commerce" d="M 480 206 C 580 206, 650 175, 662 164" fill="none" stroke="#0284C7" stroke-width="2" class="adinci-dash-flow" opacity="0.8" />
+    <path id="eco-link-community" d="M 480 282 L 480 344" fill="none" stroke="#059669" stroke-width="2" class="adinci-dash-flow" opacity="0.8" />
+  </g>
+  <g id="eco-core-map" data-adinci-element="eco-core-map" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <circle cx="480" cy="206" r="106" fill="url(#eco-core-glow)" />
+    <circle cx="480" cy="206" r="88" fill="none" stroke="#00A3FF" stroke-width="1.2" stroke-dasharray="5 5" class="adinci-radar-ring" />
+    <circle cx="480" cy="206" r="74" fill="#0A192F" stroke="#00A3FF" stroke-width="2.2" />
+    <ellipse cx="480" cy="206" rx="54" ry="22" fill="none" stroke="#00A3FF" stroke-width="1" opacity="0.55" />
+    <ellipse cx="480" cy="206" rx="30" ry="50" fill="none" stroke="#00A3FF" stroke-width="1" opacity="0.4" />
+    <rect x="446" y="184" width="20" height="16" rx="3" fill="#0066FF" opacity="0.9" />
+    <circle cx="506" cy="196" r="9" fill="none" stroke="#38BDF8" stroke-width="2" />
+    <polygon points="480,222 489,227 489,237 480,242 471,237 471,227" fill="#10B981" opacity="0.95" />
+    <text x="480" y="176" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">ADINCI</text>
+    <rect x="348" y="292" width="264" height="28" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="480" y="310" text-anchor="middle" fill="#0A192F" font-size="11.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="eco.core">Unified Living Map &amp; Shared Identity</text>
+  </g>
+  <g id="eco-pillar-ads" data-adinci-element="eco-pillar-ads" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="46" y="78" width="252" height="168" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="64" y="96" width="38" height="38" rx="9" fill="#EFF6FF" stroke="#BFDBFE" />
+    <rect x="73" y="105" width="20" height="20" rx="3" fill="none" stroke="#0066FF" stroke-width="2" />
+    <circle cx="83" cy="115" r="3" fill="#0066FF" />
+    <text x="114" y="112" fill="#0066FF" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">PILLAR 01</text>
+    <text x="114" y="130" fill="#0A192F" font-size="15" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="eco.pillar.ads">Geospatial Advertising</text>
+    <text x="64" y="160" fill="#475569" font-size="12">• Micro-Zones &amp; Macro-Zones</text>
+    <text x="64" y="180" fill="#475569" font-size="12">• Destination Visit Ads &amp; Billboards</text>
+    <text x="64" y="200" fill="#475569" font-size="12">• Discount QR &amp; Coin Redemption</text>
+    <text x="64" y="224" fill="#0066FF" font-size="11" font-family="JetBrains Mono, monospace">Ch. 03–10 · Commercial Rights</text>
+  </g>
+  <g id="eco-pillar-commerce" data-adinci-element="eco-pillar-commerce" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="662" y="78" width="252" height="168" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="680" y="96" width="38" height="38" rx="9" fill="#F0F9FF" stroke="#BAE6FD" />
+    <path d="M 691 122 L 691 110 L 707 110 L 707 122 M 689 110 L 693 104 L 705 104 L 709 110" fill="none" stroke="#0284C7" stroke-width="2" />
+    <text x="730" y="112" fill="#0284C7" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">PILLAR 02</text>
+    <text x="730" y="130" fill="#0A192F" font-size="15" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="eco.pillar.commerce">Commerce &amp; Services</text>
+    <text x="680" y="160" fill="#475569" font-size="12">• Zone Stores &amp; Enterprise Catalogs</text>
+    <text x="680" y="180" fill="#475569" font-size="12">• Live Personal Shopper &amp; Barcodes</text>
+    <text x="680" y="200" fill="#475569" font-size="12">• ADINCI Services (0% V1 Fee)</text>
+    <text x="680" y="224" fill="#0284C7" font-size="11" font-family="JetBrains Mono, monospace">Ch. 14–16 · Local Economy</text>
+  </g>
+  <g id="eco-pillar-community" data-adinci-element="eco-pillar-community" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="312" y="344" width="336" height="108" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="334" y="370" fill="#059669" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">PILLAR 03 · ZERO-COMMISSION SOCIAL LAYER</text>
+    <text x="334" y="392" fill="#0A192F" font-size="15" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="eco.pillar.community">Community &amp; Civic Intelligence</text>
+    <text x="334" y="416" fill="#475569" font-size="12">Community Helper · Charity Zones (100/0/0) · Volunteering</text>
+    <text x="334" y="436" fill="#475569" font-size="12">Civic Safety Reporting · Humanitarian Aid · Geographic Games</text>
+  </g>
+  <g id="eco-shared-infra" data-adinci-element="eco-shared-infra" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="46" y="468" width="868" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="66" y="496" fill="#0A192F" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">SHARED CORE:</text>
+    <text x="172" y="496" fill="#475569" font-size="12" font-family="DM Sans, sans-serif">Phone-First Identity (5 Portals) · Offline Navigation &amp; Tracks · Messages &amp; Live Tracking · Universal Governance &amp; Legal Audit</text>
+  </g>
+  <g id="eco-status-legend" data-adinci-element="eco-status-legend" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <text x="46" y="42" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="eco.title">The Complete ADINCI Unified Ecosystem</text>
+    <text x="914" y="42" text-anchor="end" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace">Approved Product Vision · Layer: ALL</text>
+  </g>
+</svg>

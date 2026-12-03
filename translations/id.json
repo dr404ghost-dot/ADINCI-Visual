@@ -1,0 +1,21 @@
+{
+  "locale": "id",
+  "name": "Indonesian",
+  "nativeName": "Bahasa Indonesia",
+  "dir": "ltr",
+  "numberLocale": "id-ID",
+  "dictionary": {
+    "brand.title": "ADINCI — Ad In Circle",
+    "badge.hypothetical": "Contoh Ilustratif / Hipotetis",
+    "eco.title": "Ekosistem Geospasial Terpadu ADINCI",
+    "geo.title": "Teknologi Geofencing Animasi",
+    "visit.title": "Zona Tangkap Iklan vs. Tujuan Kunjungan",
+    "fin.title": "Alur Keuangan Iklan Interaktif",
+    "qr.title": "Kode QR Diskon & Pemberian Voucher",
+    "redeem.title": "Penukaran Koin Merchant & Loyalitas",
+    "comm.title": "Perdagangan Lokal & Belanja Pribadi Langsung",
+    "help.title": "Community Helper & Bantuan Berbasis Jarak",
+    "vol.title": "Kerelawanan Global & Inisiatif Komunitas",
+    "char.title": "Zona Amal & 100% Pendapatan Iklan Amal"
+  }
+}

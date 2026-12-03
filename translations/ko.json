@@ -1,0 +1,21 @@
+{
+  "locale": "ko",
+  "name": "Korean",
+  "nativeName": "한국어",
+  "dir": "ltr",
+  "numberLocale": "ko-KR",
+  "dictionary": {
+    "brand.title": "ADINCI — 공간 인텔리전스 생태계",
+    "badge.hypothetical": "예시 / 가상 데이터",
+    "eco.title": "ADINCI 통합 지리공간 생태계",
+    "geo.title": "애니메이션 지오펜싱 기술",
+    "visit.title": "광고 포착 구역 vs 방문 목적지",
+    "fin.title": "광고 자금 흐름 및 회계 분리",
+    "qr.title": "할인 QR 코드 및 바우처 선물하기",
+    "redeem.title": "가맹점 코인 사용 및 고객 유지",
+    "comm.title": "로컬 커머스 및 실시간 개인 쇼핑",
+    "help.title": "커뮤니티 헬퍼 및 근접 지원",
+    "vol.title": "글로벌 자원봉사 및 지역 이니셔티브",
+    "char.title": "자선 구역 및 100% 자선 광고 수익"
+  }
+}

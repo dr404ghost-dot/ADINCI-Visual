@@ -1,0 +1,148 @@
+{
+  "assetId": "VIS-PILOT-009",
+  "templateId": "pilot-volunteering",
+  "stages": [
+    {
+      "index": 0,
+      "id": "vol-stage-local",
+      "labelKey": "vol.local",
+      "fallbackLabel": "Autonomous Local Initiatives & Public QR",
+      "descriptionKey": "vol.local",
+      "fallbackDescription": "Individuals, teams, and NGOs launch local initiatives with shareable QR cards and no zone lease required.",
+      "focusElementIds": [
+        "vol-local-nodes",
+        "vol-qr-join"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 1,
+      "id": "vol-stage-mission",
+      "labelKey": "vol.mission",
+      "fallbackLabel": "Mission Control: Teams, Leaders & Resources",
+      "descriptionKey": "vol.mission",
+      "fallbackDescription": "Organizers assign planting, irrigation, transport, and first-aid teams; track pledged vs. delivered saplings.",
+      "focusElementIds": [
+        "vol-mission-tree",
+        "vol-resource-bars"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 2,
+      "id": "vol-stage-rollup",
+      "labelKey": "vol.national",
+      "fallbackLabel": "Deduplicated National Campaign Rollup",
+      "descriptionKey": "vol.national",
+      "fallbackDescription": "Independent local events optionally join a national campaign; verified results aggregate with zero duplicates.",
+      "focusElementIds": [
+        "vol-national-hub",
+        "vol-local-nodes"
+      ],
+      "durationMs": 3400
+    },
+    {
+      "index": 3,
+      "id": "vol-stage-passport",
+      "labelKey": "vol.followup",
+      "fallbackLabel": "Survival Follow-Up & Volunteer Passport",
+      "descriptionKey": "vol.followup",
+      "fallbackDescription": "QR check-in verifies attendance; 3-month watering tasks confirm tree survival and issue verifiable Passport hours.",
+      "focusElementIds": [
+        "vol-survival-check",
+        "vol-passport-card"
+      ],
+      "durationMs": 3200
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "vol-national-hub",
+      "label": "National Deduplicated Rollup Hub",
+      "category": "Aggregation"
+    },
+    {
+      "id": "vol-local-nodes",
+      "label": "Autonomous Local Initiative Nodes",
+      "category": "Network"
+    },
+    {
+      "id": "vol-qr-join",
+      "label": "Public Initiative QR Card",
+      "category": "Acquisition"
+    },
+    {
+      "id": "vol-mission-tree",
+      "label": "Mission Control Role Tree",
+      "category": "Operations"
+    },
+    {
+      "id": "vol-resource-bars",
+      "label": "Pledged vs. Delivered Resources",
+      "category": "Logistics"
+    },
+    {
+      "id": "vol-survival-check",
+      "label": "3-Month Survival Follow-Up",
+      "category": "Impact"
+    },
+    {
+      "id": "vol-passport-card",
+      "label": "Volunteer Passport Credential",
+      "category": "Recognition"
+    }
+  ],
+  "controllableElementIds": [
+    "vol-national-hub",
+    "vol-local-nodes",
+    "vol-qr-join",
+    "vol-mission-tree",
+    "vol-resource-bars",
+    "vol-survival-check",
+    "vol-passport-card"
+  ],
+  "parameters": [
+    {
+      "key": "tierLevel",
+      "label": "Organization Tier",
+      "type": "select",
+      "value": "advanced",
+      "options": [
+        {
+          "value": "simple",
+          "label": "Simple (Direct Sign-Up)"
+        },
+        {
+          "value": "team",
+          "label": "Team (Self-Select Teams)"
+        },
+        {
+          "value": "advanced",
+          "label": "Advanced (Leaders, Shifts, Sites)"
+        }
+      ]
+    },
+    {
+      "key": "localInitiatives",
+      "label": "Participating Local Initiatives",
+      "type": "number",
+      "value": 1000,
+      "min": 10,
+      "max": 2000,
+      "step": 50,
+      "unit": "sites (hypothetical)",
+      "hypothetical": true
+    },
+    {
+      "key": "survivalRatePct",
+      "label": "Verified 3-Month Survival Rate",
+      "type": "number",
+      "value": 88,
+      "min": 50,
+      "max": 100,
+      "step": 2,
+      "unit": "% (simulated)",
+      "hypothetical": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "locale": "pt",
+  "name": "Portuguese",
+  "nativeName": "Português",
+  "dir": "ltr",
+  "numberLocale": "pt-BR",
+  "dictionary": {
+    "brand.title": "ADINCI — Ad In Circle",
+    "badge.hypothetical": "Exemplo ilustrativo / hipotético",
+    "eco.title": "O ecossistema unificado ADINCI",
+    "geo.title": "Tecnologia de Geofencing animada",
+    "visit.title": "Zona de captura vs. Destino de visita",
+    "fin.title": "Fluxos financeiros de publicidade",
+    "qr.title": "QR de desconto e presente de voucher",
+    "redeem.title": "Resgate de moedas no comerciante",
+    "comm.title": "Comércio local e Personal Shopping ao vivo",
+    "help.title": "Community Helper e ajuda por proximidade",
+    "vol.title": "Voluntariado global e iniciativas comunitárias",
+    "char.title": "Zonas Beneficentes e 100% da receita publicitária"
+  }
+}

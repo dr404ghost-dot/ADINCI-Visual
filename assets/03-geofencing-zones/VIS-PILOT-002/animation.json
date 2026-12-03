@@ -1,0 +1,149 @@
+{
+  "assetId": "VIS-PILOT-002",
+  "templateId": "pilot-geofencing",
+  "stages": [
+    {
+      "index": 0,
+      "id": "geo-stage-city",
+      "labelKey": "geo.title",
+      "fallbackLabel": "City Grid & Four Zone Geometries",
+      "descriptionKey": "geo.title",
+      "fallbackDescription": "Micro-Zone square, Macro-Zone circle, Charity Hexagon, and independent Civic Pin.",
+      "focusElementIds": [
+        "geo-micro-zone",
+        "geo-macro-zone",
+        "geo-charity-hex",
+        "geo-civic-pin"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 1,
+      "id": "geo-stage-approach",
+      "labelKey": "geo.user",
+      "fallbackLabel": "User Approaches Boundary",
+      "descriptionKey": "geo.user",
+      "fallbackDescription": "Consented mobile device approaches the virtual Micro-Zone perimeter.",
+      "focusElementIds": [
+        "geo-user-marker",
+        "geo-trajectory"
+      ],
+      "durationMs": 2800
+    },
+    {
+      "index": 2,
+      "id": "geo-stage-entry",
+      "labelKey": "geo.ad_card",
+      "fallbackLabel": "Boundary Crossing & Ad Discovery",
+      "descriptionKey": "geo.ad_card",
+      "fallbackDescription": "Qualifying entry triggers eligible campaign discovery on the user device.",
+      "focusElementIds": [
+        "geo-micro-zone",
+        "geo-ad-popup",
+        "geo-user-marker"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 3,
+      "id": "geo-stage-action",
+      "labelKey": "geo.notice",
+      "fallbackLabel": "Qualifying Action Completed",
+      "descriptionKey": "geo.notice",
+      "fallbackDescription": "User completes the required ad engagement; server validates deduplication and eligibility.",
+      "focusElementIds": [
+        "geo-ad-popup",
+        "geo-verification-check"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 4,
+      "id": "geo-stage-reward",
+      "labelKey": "geo.reward",
+      "fallbackLabel": "Verified Reward Issued",
+      "descriptionKey": "geo.reward",
+      "fallbackDescription": "Eligible ADINCI Coins credited to user balance after verified completion.",
+      "focusElementIds": [
+        "geo-reward-badge",
+        "geo-user-marker"
+      ],
+      "durationMs": 3000
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "geo-micro-zone",
+      "label": "Micro-Zone (Commercial Square)",
+      "category": "Zone"
+    },
+    {
+      "id": "geo-macro-zone",
+      "label": "Macro-Zone (Circular Coverage)",
+      "category": "Zone"
+    },
+    {
+      "id": "geo-charity-hex",
+      "label": "Charity Zone (Hexagon)",
+      "category": "Zone"
+    },
+    {
+      "id": "geo-civic-pin",
+      "label": "Civic Safety Pin (Non-Commercial)",
+      "category": "Civic"
+    },
+    {
+      "id": "geo-user-marker",
+      "label": "Moving User Marker",
+      "category": "Actor"
+    },
+    {
+      "id": "geo-ad-popup",
+      "label": "Discovered Ad Notification",
+      "category": "UI"
+    },
+    {
+      "id": "geo-reward-badge",
+      "label": "Verified Reward Issuance",
+      "category": "Outcome"
+    }
+  ],
+  "controllableElementIds": [
+    "geo-micro-zone",
+    "geo-macro-zone",
+    "geo-charity-hex",
+    "geo-civic-pin",
+    "geo-user-marker",
+    "geo-ad-popup",
+    "geo-reward-badge"
+  ],
+  "parameters": [
+    {
+      "key": "mapStyle",
+      "label": "Map View Style",
+      "type": "select",
+      "value": "standard3d",
+      "options": [
+        {
+          "value": "standard3d",
+          "label": "Mapbox Standard 3D (Concept)"
+        },
+        {
+          "value": "satellite",
+          "label": "Flat Satellite View"
+        }
+      ]
+    },
+    {
+      "key": "zoneRadiusLabel",
+      "label": "Illustrative Macro Radius (m)",
+      "type": "number",
+      "value": 350,
+      "min": 100,
+      "max": 1000,
+      "step": 50,
+      "unit": "m (hypothetical)",
+      "hypothetical": true
+    }
+  ]
+}

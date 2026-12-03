@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADINCI Ambassador — Standalone Portable Visual Library Harness</title>
+    <link rel="stylesheet" href="./components/styles.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #F8FAFC;
+        color: #0A192F;
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      header {
+        background: #FFFFFF;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        color: #0A192F;
+      }
+      .sub {
+        font-size: 12px;
+        color: #475569;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 20px 24px 40px;
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 20px;
+      }
+      @media (max-width: 960px) {
+        main { grid-template-columns: 1fr; }
+      }
+      .panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .panel p {
+        margin: 0 0 12px;
+        font-size: 12px;
+        color: #475569;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      input, select, button {
+        font: inherit;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      input, select {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border: 1px solid #CBD5E1;
+        background: #F8FAFC;
+        color: #0A192F;
+      }
+      button {
+        padding: 8px 12px;
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #0A192F;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #0066FF;
+        border-color: #0066FF;
+        color: #FFFFFF;
+      }
+      button:hover { opacity: 0.92; }
+      .log {
+        margin-top: 12px;
+        background: #0A192F;
+        color: #E2E8F0;
+        border-radius: 10px;
+        padding: 12px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        max-height: 280px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      .asset-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 220px;
+        overflow-y: auto;
+        margin-bottom: 12px;
+      }
+      .asset-btn {
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+      }
+      .asset-btn.active {
+        background: #EFF6FF;
+        border-color: #0066FF;
+        color: #0066FF;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">ADINCI Ambassador — Standalone Visual Library Runtime</div>
+        <div class="sub" id="library-summary">Loading portable manifest.json...</div>
+      </div>
+      <div class="sub">Zero Studio Dependencies · Zero AI API Calls</div>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="Ambassador tool simulator">
+        <h2>10-Command Voice Tool Simulator</h2>
+        <p>Invokes <code>controller.invokeTool(name, args)</code> identically to Gemini Live function calling.</p>
+
+        <div class="row">
+          <input id="search-input" type="text" value="Visit destination offline sync" aria-label="Search visual query" />
+          <button id="btn-search" class="primary" type="button">search_visual</button>
+        </div>
+
+        <div class="asset-list" id="asset-list"></div>
+
+        <div class="row">
+          <select id="locale-select" aria-label="Select visual language"></select>
+          <button id="btn-lang" type="button">change_language</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-prev" type="button">Prev Stage</button>
+          <button id="btn-next" type="button">animate_step (+1)</button>
+          <button id="btn-play" class="primary" type="button">play_animation</button>
+          <button id="btn-pause" type="button">pause_animation</button>
+        </div>
+
+        <div class="row">
+          <select id="element-select" aria-label="Select controllable SVG element"></select>
+          <button id="btn-highlight" type="button">highlight_element</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-update-val" type="button">update_values (Demo)</button>
+          <button id="btn-reset" type="button">reset_visual</button>
+          <button id="btn-clear" type="button">clear_visual</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-test-blocked" type="button">Test Blocked VIS-PILOT-004</button>
+        </div>
+
+        <pre class="log" id="tool-log" data-testid="standalone-tool-log">Initializing...</pre>
+      </section>
+
+      <section>
+        <div id="stage-mount"></div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { createAmbassadorLibrary, mountAdinciVisualStage } from './index.js';
+
+      const { manifest, controller } = await createAmbassadorLibrary('.');
+      mountAdinciVisualStage(document.getElementById('stage-mount'), controller);
+
+      // Expose read-only test handle for automated browser verification
+      window.__ADINCI_AMBASSADOR__ = { manifest, controller };
+
+      document.getElementById('library-summary').textContent =
+        `v${manifest.libraryVersion} · ${manifest.assets.length} Approved Public Pilots · ${manifest.commandsSupported.length} Validated Commands · ${manifest.supportedLanguages.length} Languages`;
+
+      const logEl = document.getElementById('tool-log');
+      const assetListEl = document.getElementById('asset-list');
+      const localeSelect = document.getElementById('locale-select');
+      const elementSelect = document.getElementById('element-select');
+
+      for (const code of manifest.supportedLanguages) {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = code.toUpperCase();
+        localeSelect.append(opt);
+      }
+
+      function logResult(res) {
+        logEl.textContent = JSON.stringify(res, null, 2);
+      }
+
+      function refreshControls() {
+        const state = controller.getState();
+        const active = controller.getActiveAsset();
+        localeSelect.value = state.language;
+
+        assetListEl.replaceChildren();
+        for (const asset of manifest.assets) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'asset-btn' + (state.activeAssetId === asset.id ? ' active' : '');
+          btn.textContent = `${asset.id} — ${asset.title}`;
+          btn.addEventListener('click', () => {
+            logResult(controller.invokeTool('show_visual', { assetId: asset.id }));
+          });
+          assetListEl.append(btn);
+        }
+
+        elementSelect.replaceChildren();
+        const clearOpt = document.createElement('option');
+        clearOpt.value = '';
+        clearOpt.textContent = '(Clear highlight)';
+        elementSelect.append(clearOpt);
+        for (const el of active?.controllableElements || []) {
+          const opt = document.createElement('option');
+          opt.value = el.id;
+          opt.textContent = `#${el.id} — ${el.label}`;
+          elementSelect.append(opt);
+        }
+        if (state.highlightedElementId) elementSelect.value = state.highlightedElementId;
+      }
+
+      controller.subscribe(() => refreshControls());
+
+      // Boot onto first approved pilot cleanly
+      logResult(controller.invokeTool('show_visual', { assetId: manifest.assets[0].id }));
+
+      document.getElementById('btn-search').addEventListener('click', () => {
+        const q = document.getElementById('search-input').value;
+        const res = controller.invokeTool('search_visual', { query: q, limit: 3 });
+        logResult(res);
+        if (res.ok && res.data.matches?.[0]) {
+          logResult(controller.invokeTool('show_visual', { assetId: res.data.matches[0].assetId }));
+        }
+      });
+
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        logResult(controller.invokeTool('change_language', { language: localeSelect.value }));
+      });
+
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        const cur = controller.getState().currentStage;
+        logResult(controller.invokeTool('animate_step', { stageIndex: Math.max(0, cur - 1) }));
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        const st = controller.getState();
+        const next = Math.min(Math.max(0, st.totalStages - 1), st.currentStage + 1);
+        logResult(controller.invokeTool('animate_step', { stageIndex: next }));
+      });
+
+      document.getElementById('btn-play').addEventListener('click', () => {
+        logResult(controller.invokeTool('play_animation', { loop: false, speedMultiplier: 2 }));
+      });
+
+      document.getElementById('btn-pause').addEventListener('click', () => {
+        logResult(controller.invokeTool('pause_animation', {}));
+      });
+
+      document.getElementById('btn-highlight').addEventListener('click', () => {
+        const val = elementSelect.value || null;
+        logResult(controller.invokeTool('highlight_element', { elementId: val }));
+      });
+
+      document.getElementById('btn-update-val').addEventListener('click', () => {
+        const active = controller.getActiveAsset();
+        if (!active || !active.parameters?.length) {
+          logResult(controller.invokeTool('update_values', { values: {} }));
+          return;
+        }
+        const sample = {};
+        for (const p of active.parameters) {
+          if (p.type === 'boolean') sample[p.key] = !controller.getState().parameterValues[p.key];
+          else if (p.type === 'number') sample[p.key] = Math.min(p.max ?? 100, Number(p.value) + (p.step || 10));
+          else if (p.type === 'select' && p.options?.length > 1) sample[p.key] = p.options[1].value;
+        }
+        logResult(controller.invokeTool('update_values', { values: sample }));
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        logResult(controller.invokeTool('reset_visual', {}));
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        logResult(controller.invokeTool('clear_visual', {}));
+      });
+
+      document.getElementById('btn-test-blocked').addEventListener('click', () => {
+        logResult(controller.invokeTool('show_visual', { assetId: 'VIS-PILOT-004' }));
+      });
+    </script>
+  </body>
+</html>

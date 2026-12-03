@@ -1,0 +1,142 @@
+{
+  "assetId": "VIS-PILOT-001",
+  "templateId": "pilot-ecosystem",
+  "stages": [
+    {
+      "index": 0,
+      "id": "stage-global",
+      "labelKey": "eco.stage.0",
+      "fallbackLabel": "Global Geospatial Canvas",
+      "descriptionKey": "eco.stage.0",
+      "fallbackDescription": "Physical cities transformed into an interactive digital geospatial canvas.",
+      "focusElementIds": [
+        "eco-core-map"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 1,
+      "id": "stage-ads",
+      "labelKey": "eco.stage.1",
+      "fallbackLabel": "Advertising & Digital Zones",
+      "descriptionKey": "eco.stage.1",
+      "fallbackDescription": "Advertisers, digital zone operators, and users connect through location-relevant engagement.",
+      "focusElementIds": [
+        "eco-pillar-ads",
+        "eco-link-ads"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 2,
+      "id": "stage-commerce",
+      "labelKey": "eco.stage.2",
+      "fallbackLabel": "Commerce, Stores & Services",
+      "descriptionKey": "eco.stage.2",
+      "fallbackDescription": "Zone Stores, Enterprise catalogs, local professionals, and live personal shopping.",
+      "focusElementIds": [
+        "eco-pillar-commerce",
+        "eco-link-commerce"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 3,
+      "id": "stage-community",
+      "labelKey": "eco.stage.3",
+      "fallbackLabel": "Community Helper, Volunteering & Civic Layer",
+      "descriptionKey": "eco.stage.3",
+      "fallbackDescription": "Direct assistance, Charity Zones, volunteering initiatives, and civic safety reporting.",
+      "focusElementIds": [
+        "eco-pillar-community",
+        "eco-link-community"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 4,
+      "id": "stage-unified",
+      "labelKey": "eco.stage.4",
+      "fallbackLabel": "One Synchronized Ecosystem",
+      "descriptionKey": "eco.stage.4",
+      "fallbackDescription": "Shared phone-first identity, navigation, messaging, governance, and real-time map sync.",
+      "focusElementIds": [
+        "eco-core-map",
+        "eco-shared-infra"
+      ],
+      "durationMs": 3600
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "eco-core-map",
+      "label": "Unified Living Map Core",
+      "category": "Core"
+    },
+    {
+      "id": "eco-pillar-ads",
+      "label": "Pillar 1: Geospatial Advertising",
+      "category": "Pillar"
+    },
+    {
+      "id": "eco-pillar-commerce",
+      "label": "Pillar 2: Commerce & Services",
+      "category": "Pillar"
+    },
+    {
+      "id": "eco-pillar-community",
+      "label": "Pillar 3: Community & Civic",
+      "category": "Pillar"
+    },
+    {
+      "id": "eco-shared-infra",
+      "label": "Shared Infrastructure Layer",
+      "category": "Infrastructure"
+    },
+    {
+      "id": "eco-status-legend",
+      "label": "Live vs. Vision Status Legend",
+      "category": "Governance"
+    }
+  ],
+  "controllableElementIds": [
+    "eco-core-map",
+    "eco-pillar-ads",
+    "eco-pillar-commerce",
+    "eco-pillar-community",
+    "eco-shared-infra",
+    "eco-status-legend"
+  ],
+  "parameters": [
+    {
+      "key": "activeLayer",
+      "label": "Map Layer Focus",
+      "type": "select",
+      "value": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "All Ecosystems Active"
+        },
+        {
+          "value": "ads",
+          "label": "Advertising Zones Only"
+        },
+        {
+          "value": "commerce",
+          "label": "Stores & Services Only"
+        },
+        {
+          "value": "community",
+          "label": "Community & Civic Only"
+        }
+      ]
+    },
+    {
+      "key": "showStatusBadges",
+      "label": "Show Vision vs. Live Labels",
+      "type": "boolean",
+      "value": true
+    }
+  ]
+}

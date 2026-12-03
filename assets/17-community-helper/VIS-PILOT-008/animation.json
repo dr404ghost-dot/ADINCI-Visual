@@ -1,0 +1,131 @@
+{
+  "assetId": "VIS-PILOT-008",
+  "templateId": "pilot-community-helper",
+  "stages": [
+    {
+      "index": 0,
+      "id": "help-stage-post",
+      "labelKey": "help.case",
+      "fallbackLabel": "Case Posted with Privacy Mask",
+      "descriptionKey": "help.case",
+      "fallbackDescription": "Direct free assistance posted with approximate public radius; sensitive exact locations stay protected.",
+      "focusElementIds": [
+        "help-case-pin",
+        "help-privacy-shield"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 1,
+      "id": "help-stage-route",
+      "labelKey": "help.route_match",
+      "fallbackLabel": "Smart Proximity & Route Detour Matching",
+      "descriptionKey": "help.route_match",
+      "fallbackDescription": "Matches skills, availability, and consented route detour window (e.g. +5 / +10 / +20 min).",
+      "focusElementIds": [
+        "help-route-corridor",
+        "help-volunteer-car"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 2,
+      "id": "help-stage-goals",
+      "labelKey": "help.goal_transport",
+      "fallbackLabel": "Independent Multi-Goal Fulfillment",
+      "descriptionKey": "help.goal_transport",
+      "fallbackDescription": "Separate participants cover Transport, Vet Clinic, and Direct Off-Platform Support without ADINCI custody.",
+      "focusElementIds": [
+        "help-goals-panel",
+        "help-clinic-node"
+      ],
+      "durationMs": 3400
+    },
+    {
+      "index": 3,
+      "id": "help-stage-close",
+      "labelKey": "help.goal_direct",
+      "fallbackLabel": "Verified Closure & Map Sync",
+      "descriptionKey": "help.goal_direct",
+      "fallbackDescription": "Commitments are distinct from completion; confirmed closure updates both the Living Map and specialist page.",
+      "focusElementIds": [
+        "help-goals-panel",
+        "help-case-pin"
+      ],
+      "durationMs": 3000
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "help-case-pin",
+      "label": "Active Community Case Pin",
+      "category": "Map"
+    },
+    {
+      "id": "help-privacy-shield",
+      "label": "Approximate Location Privacy Shield",
+      "category": "Safety"
+    },
+    {
+      "id": "help-route-corridor",
+      "label": "Help Along Your Route Corridor",
+      "category": "Navigation"
+    },
+    {
+      "id": "help-volunteer-car",
+      "label": "Matched Volunteer En Route",
+      "category": "Actor"
+    },
+    {
+      "id": "help-clinic-node",
+      "label": "Community Sponsored Clinic",
+      "category": "Partner"
+    },
+    {
+      "id": "help-goals-panel",
+      "label": "Multi-Goal Progress Tracker",
+      "category": "Workflow"
+    }
+  ],
+  "controllableElementIds": [
+    "help-case-pin",
+    "help-privacy-shield",
+    "help-route-corridor",
+    "help-volunteer-car",
+    "help-clinic-node",
+    "help-goals-panel"
+  ],
+  "parameters": [
+    {
+      "key": "detourMinutes",
+      "label": "Accepted Route Detour",
+      "type": "select",
+      "value": "10",
+      "options": [
+        {
+          "value": "5",
+          "label": "+5 min on route"
+        },
+        {
+          "value": "10",
+          "label": "+10 min detour"
+        },
+        {
+          "value": "20",
+          "label": "+20 min wide match"
+        }
+      ]
+    },
+    {
+      "key": "confirmedAidTnd",
+      "label": "Direct Off-Platform Confirmed Aid",
+      "type": "number",
+      "value": 1450,
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "unit": "TND / 2,000",
+      "hypothetical": true
+    }
+  ]
+}

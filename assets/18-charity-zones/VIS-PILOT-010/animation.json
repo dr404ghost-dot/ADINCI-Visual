@@ -1,0 +1,135 @@
+{
+  "assetId": "VIS-PILOT-010",
+  "templateId": "pilot-charity-zones",
+  "stages": [
+    {
+      "index": 0,
+      "id": "char-stage-compare",
+      "labelKey": "char.commercial",
+      "fallbackLabel": "Three Distinct Zone Classifications",
+      "descriptionKey": "char.commercial",
+      "fallbackDescription": "Commercial Zone vs. Community Mode (temporary free service, unchanged lease) vs. Hexagonal Charity Zone.",
+      "focusElementIds": [
+        "char-col-commercial",
+        "char-col-community",
+        "char-col-charity"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 1,
+      "id": "char-stage-participate",
+      "labelKey": "char.zero_user",
+      "fallbackLabel": "Three-Party Social Contribution",
+      "descriptionKey": "char.zero_user",
+      "fallbackDescription": "Advertiser funds budget, user knowingly donates attention (0% personal cash), ADINCI waives 0% commission.",
+      "focusElementIds": [
+        "char-flow-diagram",
+        "char-zero-badges"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 2,
+      "id": "char-stage-100pct",
+      "labelKey": "char.flow",
+      "fallbackLabel": "100% Verified Consumed Value to Charity",
+      "descriptionKey": "char.flow",
+      "fallbackDescription": "Example: TND 1,000 fully consumed = TND 1,000 equivalent in charity coins. Unused reserve is not a donation.",
+      "focusElementIds": [
+        "char-100-meter",
+        "char-unused-note"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 3,
+      "id": "char-stage-gate",
+      "labelKey": "char.gate",
+      "fallbackLabel": "Lawful Payout Readiness Gate",
+      "descriptionKey": "char.gate",
+      "fallbackDescription": "Withdrawable entitlements require verified charity status, lawful country payout path, and external fee resolution.",
+      "focusElementIds": [
+        "char-payout-gate",
+        "char-noncustodial-note"
+      ],
+      "durationMs": 3200
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "char-col-commercial",
+      "label": "Ordinary Commercial Zone",
+      "category": "Comparison"
+    },
+    {
+      "id": "char-col-community",
+      "label": "Community Mode Overlay",
+      "category": "Comparison"
+    },
+    {
+      "id": "char-col-charity",
+      "label": "Hexagonal Charity Zone",
+      "category": "Comparison"
+    },
+    {
+      "id": "char-flow-diagram",
+      "label": "100 / 0 / 0 Value Flow",
+      "category": "Finance"
+    },
+    {
+      "id": "char-zero-badges",
+      "label": "0% User / 0% Commission Rules",
+      "category": "Rule"
+    },
+    {
+      "id": "char-100-meter",
+      "label": "Verified Consumption Allocation",
+      "category": "Finance"
+    },
+    {
+      "id": "char-payout-gate",
+      "label": "Lawful Country Payout Gate",
+      "category": "Compliance"
+    }
+  ],
+  "controllableElementIds": [
+    "char-col-commercial",
+    "char-col-community",
+    "char-col-charity",
+    "char-flow-diagram",
+    "char-zero-badges",
+    "char-100-meter",
+    "char-payout-gate"
+  ],
+  "parameters": [
+    {
+      "key": "charityBudgetTnd",
+      "label": "Illustrative Charity Campaign Budget",
+      "type": "number",
+      "value": 1000,
+      "min": 200,
+      "max": 20000,
+      "step": 200,
+      "unit": "TND eq. (example)",
+      "hypothetical": true
+    },
+    {
+      "key": "consumedPct",
+      "label": "Verified Consumed Portion",
+      "type": "number",
+      "value": 100,
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "hypothetical": true
+    },
+    {
+      "key": "payoutPathApproved",
+      "label": "Country Lawful Payout Path Active",
+      "type": "boolean",
+      "value": true
+    }
+  ]
+}

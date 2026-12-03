@@ -1,0 +1,25 @@
+{
+  "locale": "it",
+  "name": "Italian",
+  "nativeName": "Italiano",
+  "dir": "ltr",
+  "numberLocale": "it-IT",
+  "dictionary": {
+    "brand.title": "ADINCI — Ad In Circle",
+    "badge.hypothetical": "Esempio illustrativo / ipotetico",
+    "eco.title": "L’ecosistema geospaziale unificato ADINCI",
+    "eco.pillar.ads": "Pubblicità geospaziale",
+    "eco.pillar.commerce": "Commercio e Servizi",
+    "eco.pillar.community": "Comunità e Sicurezza civica",
+    "eco.core": "Mappa vivente unificata",
+    "geo.title": "Tecnologia Geofencing animata",
+    "visit.title": "Area di acquisizione vs. Destinazione di visita",
+    "fin.title": "Flussi finanziari pubblicitari",
+    "qr.title": "QR Sconto e regalo voucher trasferibile",
+    "redeem.title": "Riscatto Coin presso il commerciante",
+    "comm.title": "Commercio locale e Personal Shopping dal vivo",
+    "help.title": "Community Helper e assistenza di prossimità",
+    "vol.title": "Volontariato globale e iniziative comunitarie",
+    "char.title": "Zone Caritative e 100% ricavi pubblicitari"
+  }
+}

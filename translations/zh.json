@@ -1,0 +1,25 @@
+{
+  "locale": "zh",
+  "name": "Chinese",
+  "nativeName": "中文",
+  "dir": "ltr",
+  "numberLocale": "zh-CN",
+  "dictionary": {
+    "brand.title": "ADINCI — 地理围栏智能生态",
+    "badge.hypothetical": "概念演示 / 假设数据",
+    "eco.title": "ADINCI 统一地理空间生态系统",
+    "eco.pillar.ads": "地理围栏广告系统",
+    "eco.pillar.commerce": "本地商业与服务市场",
+    "eco.pillar.community": "社区互助与公共安全",
+    "eco.core": "统一实时地图与共享身份层",
+    "geo.title": "动态地理围栏技术 (Geofencing)",
+    "visit.title": "广告捕获区 vs. 到店访问目的地",
+    "fin.title": "广告资金流向与财务隔离模型",
+    "qr.title": "折扣二维码与可转赠优惠券",
+    "redeem.title": "商家积分兑换与客户留存",
+    "comm.title": "本地商业与实时个人代购",
+    "help.title": "社区互助与沿途智能响应",
+    "vol.title": "全球志愿服务与国家级社区倡议",
+    "char.title": "公益六边形区域与100%公益广告收益"
+  }
+}

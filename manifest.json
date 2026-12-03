@@ -1,0 +1,3120 @@
+{
+  "schemaVersion": "2.0.0",
+  "libraryName": "ADINCI_VISUAL_LIBRARY",
+  "libraryVersion": "2.0.0",
+  "generatedAt": "2026-12-03T16:22:28.163Z",
+  "runtimeCompatibility": {
+    "voiceOrchestrator": "Gemini 4 Live (Live API Function Calling)",
+    "sdkLiveModels": [
+      "gemini-3.8-live",
+      "gemini-3.8-live-extended-thinking"
+    ],
+    "onDemandFallback": "Gemini 3.8 Flash",
+    "studioProductionEngine": "Gemini 4 Neon",
+    "zeroAiPlayback": true,
+    "standaloneBrowserCompatible": true,
+    "arbitraryScriptExecutionAllowed": false
+  },
+  "supportedLanguages": [
+    "en",
+    "ar",
+    "fr",
+    "it",
+    "zh",
+    "ru",
+    "de",
+    "es",
+    "pt",
+    "ja",
+    "ko",
+    "tr",
+    "hi",
+    "id"
+  ],
+  "commandsSupported": [
+    "search_visual",
+    "show_visual",
+    "highlight_element",
+    "animate_step",
+    "play_animation",
+    "pause_animation",
+    "update_values",
+    "change_language",
+    "reset_visual",
+    "clear_visual"
+  ],
+  "commandSchemas": [
+    {
+      "name": "search_visual",
+      "summary": "Ranks approved public ADINCI visuals matching a spoken investor question, feature name, keyword, or sector without calling an LLM.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Search query parameters over the approved public visual manifest.",
+        "properties": {
+          "query": {
+            "type": "STRING",
+            "description": "Natural language question, feature term, or asset ID (e.g. \"geofencing\", \"Spring Coffee visit ad\", \"charity zone 100%\")."
+          },
+          "sector": {
+            "type": "STRING",
+            "description": "Optional sector filter substring (e.g. \"Charity Zones\", \"Commerce\")."
+          },
+          "ecosystem": {
+            "type": "STRING",
+            "description": "Optional ecosystem filter.",
+            "enum": [
+              "geospatial-advertising",
+              "financial-loyalty",
+              "navigation-commerce-services",
+              "community-civic-governance"
+            ]
+          },
+          "limit": {
+            "type": "INTEGER",
+            "description": "Maximum number of ranked matches to return (1-10, default 5).",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains query, totalMatches, and matches[] with assetId, title, sector, score, matchedTerms, voiceGuidance, stageCount, controllableElementIds, parameterKeys."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "query": "How does destination Visit Ad work with offline sync?",
+        "limit": 3
+      }
+    },
+    {
+      "name": "show_visual",
+      "summary": "Displays an approved public visual on the Ambassador stage immediately from the local library with optional starting stage and language.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target approved asset identifier and optional initial stage/locale.",
+        "properties": {
+          "assetId": {
+            "type": "STRING",
+            "description": "Approved visual asset ID from manifest.json (e.g. \"VIS-PILOT-002\")."
+          },
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Optional initial 0-based animation stage index.",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "language": {
+            "type": "STRING",
+            "description": "Optional ISO locale code to apply immediately.",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains assetId, title, sourceDocumentSection, voiceGuidance, stages, controllableElementIds, parameters, containsHypotheticalData."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "assetId": "VIS-PILOT-002",
+        "stageIndex": 0,
+        "language": "en"
+      }
+    },
+    {
+      "name": "highlight_element",
+      "summary": "Spotlights a specific controllable SVG element ID on the currently displayed visual, or clears the spotlight when elementId is null.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Controllable element ID to highlight on the active visual.",
+        "properties": {
+          "elementId": {
+            "type": "STRING",
+            "description": "Exact controllable SVG element ID from the active asset (e.g. \"geo-micro-zone\"), or null / empty string to clear highlight.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains activeAssetId, highlightedElementId, and elementLabel (or null when cleared)."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "elementId": "geo-micro-zone"
+      }
+    },
+    {
+      "name": "animate_step",
+      "summary": "Jumps directly to a numbered animation stage (0-indexed) on the active visual and focuses that stage’s primary SVG elements.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Zero-based animation stage index.",
+        "properties": {
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Zero-based stage index within the active asset stages array.",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "stageIndex"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains stageIndex, totalStages, stageId, label, description, focusElementIds, and durationMs."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "stageIndex": 2
+      }
+    },
+    {
+      "name": "play_animation",
+      "summary": "Starts deterministic stage-by-stage animation playback on the active visual using its embedded stage durations.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Optional playback loop and speed multiplier controls.",
+        "properties": {
+          "loop": {
+            "type": "BOOLEAN",
+            "description": "If true, loops back to stage 0 after the final stage. Defaults to false."
+          },
+          "speedMultiplier": {
+            "type": "NUMBER",
+            "description": "Playback speed factor between 0.25 and 4.0 (default 1.0).",
+            "minimum": 0.25,
+            "maximum": 4
+          }
+        },
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains isPlaying, currentStage, totalStages, loop, and speedMultiplier."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "loop": false,
+        "speedMultiplier": 1
+      }
+    },
+    {
+      "name": "pause_animation",
+      "summary": "Pauses active stage playback cleanly while keeping the current visual, stage, spotlight, and parameter values intact.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "No required parameters.",
+        "properties": {},
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains isPlaying (false) and currentStage."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {}
+    },
+    {
+      "name": "update_values",
+      "summary": "Updates one or more interactive parameters on the active visual (strictly validated against each parameter’s schema, range, and options).",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Key-value map of parameter overrides matching the active asset parameter schema.",
+        "properties": {
+          "values": {
+            "type": "OBJECT",
+            "description": "Object mapping parameter keys to numbers, booleans, or allowed select option strings (e.g. {\"dwellSeconds\": 120, \"offlineMode\": true}).",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains appliedValues, rejectedKeys (with reasons), and full active parameterValues."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "values": {
+          "dwellSeconds": 120,
+          "offlineMode": true
+        }
+      }
+    },
+    {
+      "name": "change_language",
+      "summary": "Switches the visual stage and translation dictionary across all 14 supported languages with automatic RTL handling for Arabic.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target supported ISO language code.",
+        "properties": {
+          "language": {
+            "type": "STRING",
+            "description": "One of the 14 supported ADINCI locales (e.g. \"ar\" for Arabic RTL, \"fr\" for French, \"en\" for English).",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains language, dir (\"ltr\" or \"rtl\"), nativeName, and localized activeTitle."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "language": "ar"
+      }
+    },
+    {
+      "name": "reset_visual",
+      "summary": "Restores the active visual to Stage 0, clears any element spotlight, stops playback, and resets interactive parameters to schema defaults.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "No required parameters.",
+        "properties": {},
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains activeAssetId, resetStage (0), and restored parameterValues."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {}
+    },
+    {
+      "name": "clear_visual",
+      "summary": "Clears the active visual from the Ambassador stage, stops playback timers, and returns the stage to an idle presentation canvas.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "No required parameters.",
+        "properties": {},
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains previousAssetId and cleared (true)."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {}
+    }
+  ],
+  "geminiLiveTools": [
+    {
+      "name": "search_visual",
+      "description": "Ranks approved public ADINCI visuals matching a spoken investor question, feature name, keyword, or sector without calling an LLM.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Search query parameters over the approved public visual manifest.",
+        "properties": {
+          "query": {
+            "type": "STRING",
+            "description": "Natural language question, feature term, or asset ID (e.g. \"geofencing\", \"Spring Coffee visit ad\", \"charity zone 100%\")."
+          },
+          "sector": {
+            "type": "STRING",
+            "description": "Optional sector filter substring (e.g. \"Charity Zones\", \"Commerce\")."
+          },
+          "ecosystem": {
+            "type": "STRING",
+            "description": "Optional ecosystem filter.",
+            "enum": [
+              "geospatial-advertising",
+              "financial-loyalty",
+              "navigation-commerce-services",
+              "community-civic-governance"
+            ]
+          },
+          "limit": {
+            "type": "INTEGER",
+            "description": "Maximum number of ranked matches to return (1-10, default 5)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "show_visual",
+      "description": "Displays an approved public visual on the Ambassador stage immediately from the local library with optional starting stage and language.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target approved asset identifier and optional initial stage/locale.",
+        "properties": {
+          "assetId": {
+            "type": "STRING",
+            "description": "Approved visual asset ID from manifest.json (e.g. \"VIS-PILOT-002\")."
+          },
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Optional initial 0-based animation stage index."
+          },
+          "language": {
+            "type": "STRING",
+            "description": "Optional ISO locale code to apply immediately.",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "highlight_element",
+      "description": "Spotlights a specific controllable SVG element ID on the currently displayed visual, or clears the spotlight when elementId is null.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Controllable element ID to highlight on the active visual.",
+        "properties": {
+          "elementId": {
+            "type": "STRING",
+            "description": "Exact controllable SVG element ID from the active asset (e.g. \"geo-micro-zone\"), or null / empty string to clear highlight.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      }
+    },
+    {
+      "name": "animate_step",
+      "description": "Jumps directly to a numbered animation stage (0-indexed) on the active visual and focuses that stage’s primary SVG elements.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Zero-based animation stage index.",
+        "properties": {
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Zero-based stage index within the active asset stages array."
+          }
+        },
+        "required": [
+          "stageIndex"
+        ]
+      }
+    },
+    {
+      "name": "play_animation",
+      "description": "Starts deterministic stage-by-stage animation playback on the active visual using its embedded stage durations.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Optional playback loop and speed multiplier controls.",
+        "properties": {
+          "loop": {
+            "type": "BOOLEAN",
+            "description": "If true, loops back to stage 0 after the final stage. Defaults to false."
+          },
+          "speedMultiplier": {
+            "type": "NUMBER",
+            "description": "Playback speed factor between 0.25 and 4.0 (default 1.0)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "pause_animation",
+      "description": "Pauses active stage playback cleanly while keeping the current visual, stage, spotlight, and parameter values intact.",
+      "behavior": "NON_BLOCKING"
+    },
+    {
+      "name": "update_values",
+      "description": "Updates one or more interactive parameters on the active visual (strictly validated against each parameter’s schema, range, and options).",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Key-value map of parameter overrides matching the active asset parameter schema.",
+        "properties": {
+          "values": {
+            "type": "OBJECT",
+            "description": "Object mapping parameter keys to numbers, booleans, or allowed select option strings (e.g. {\"dwellSeconds\": 120, \"offlineMode\": true}).",
+            "properties": {
+              "activeLayer": {
+                "type": "STRING",
+                "description": "Optional map layer focus (all, ads, commerce, community)."
+              },
+              "showStatusBadges": {
+                "type": "BOOLEAN",
+                "description": "Toggle vision/status badges."
+              },
+              "mapStyle": {
+                "type": "STRING",
+                "description": "Geofencing map style (standard3d, satellite)."
+              },
+              "zoneRadiusLabel": {
+                "type": "NUMBER",
+                "description": "Illustrative macro radius in meters (100-1000)."
+              },
+              "dwellSeconds": {
+                "type": "NUMBER",
+                "description": "Visit Ad dwell seconds (30-300)."
+              },
+              "offlineMode": {
+                "type": "BOOLEAN",
+                "description": "Simulate offline Visit Ad capture + pending server sync."
+              },
+              "recipientEligibility": {
+                "type": "STRING",
+                "description": "Voucher recipient history (eligible, already_held, previously_used, previously_gifted)."
+              },
+              "allowTransfer": {
+                "type": "BOOLEAN",
+                "description": "Whether campaign permits voucher transfer."
+              },
+              "completedAds": {
+                "type": "NUMBER",
+                "description": "Number of completed same-merchant ads (1-12)."
+              },
+              "tndPerAd": {
+                "type": "NUMBER",
+                "description": "Illustrative reward per ad in TND (0.5-5)."
+              },
+              "reinvestEnabled": {
+                "type": "BOOLEAN",
+                "description": "Enable optional post-settlement ad reinvestment."
+              },
+              "fulfillmentMode": {
+                "type": "STRING",
+                "description": "Commerce mode (personal_shopper, store_pickup, store_staff, trusted_courier)."
+              },
+              "orderTotalTnd": {
+                "type": "NUMBER",
+                "description": "Illustrative basket value in TND (15-350)."
+              },
+              "workerCapTnd": {
+                "type": "NUMBER",
+                "description": "Personal shopper advance capacity limit in TND (20-300)."
+              },
+              "substituteApproved": {
+                "type": "BOOLEAN",
+                "description": "Customer approval state for unavailable item substitute."
+              },
+              "detourMinutes": {
+                "type": "STRING",
+                "description": "Route detour tolerance in minutes (\"5\", \"10\", \"20\")."
+              },
+              "confirmedAidTnd": {
+                "type": "NUMBER",
+                "description": "Confirmed off-platform clinic support in TND (0-2000)."
+              },
+              "tierLevel": {
+                "type": "STRING",
+                "description": "Volunteering organization tier (simple, team, advanced)."
+              },
+              "localInitiatives": {
+                "type": "NUMBER",
+                "description": "Participating local volunteering sites (10-2000)."
+              },
+              "survivalRatePct": {
+                "type": "NUMBER",
+                "description": "Verified 3-month tree survival rate % (50-100)."
+              },
+              "charityBudgetTnd": {
+                "type": "NUMBER",
+                "description": "Illustrative Charity Zone campaign budget in TND (100-10000)."
+              },
+              "consumedPct": {
+                "type": "NUMBER",
+                "description": "Verified Charity Zone consumption % (10-100)."
+              },
+              "payoutPathApproved": {
+                "type": "BOOLEAN",
+                "description": "Lawful country charity payout path status."
+              }
+            }
+          }
+        },
+        "required": [
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "change_language",
+      "description": "Switches the visual stage and translation dictionary across all 14 supported languages with automatic RTL handling for Arabic.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target supported ISO language code.",
+        "properties": {
+          "language": {
+            "type": "STRING",
+            "description": "One of the 14 supported ADINCI locales (e.g. \"ar\" for Arabic RTL, \"fr\" for French, \"en\" for English).",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "language"
+        ]
+      }
+    },
+    {
+      "name": "reset_visual",
+      "description": "Restores the active visual to Stage 0, clears any element spotlight, stops playback, and resets interactive parameters to schema defaults.",
+      "behavior": "NON_BLOCKING"
+    },
+    {
+      "name": "clear_visual",
+      "description": "Clears the active visual from the Ambassador stage, stops playback timers, and returns the stage to an idle presentation canvas.",
+      "behavior": "NON_BLOCKING"
+    }
+  ],
+  "governancePolicy": {
+    "autoApproveFinancialRules": false,
+    "autoApproveUnresolvedBusinessRules": false,
+    "publicAssetsOnly": true,
+    "rdConceptsHardBlocked": true,
+    "confidentialAndFounderReviewExcluded": true,
+    "internalNotesStripped": true,
+    "restrictedAssetIds": [
+      {
+        "id": "VIS-PILOT-004",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH02-006",
+        "visibility": "Internal Only",
+        "implementationStatus": "Demonstrated / Observed",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH02-010",
+        "visibility": "Internal Only",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH03-002",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH03-009",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH04-009",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH05-004",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH05-007",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH06-005",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH06-006",
+        "visibility": "Internal Only",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH07-006",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH08-004",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH12-008",
+        "visibility": "Internal Only",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH13-008",
+        "visibility": "Internal Only",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH14-010",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH14-011",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH15-007",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH18-004",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH23-007",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH24-003",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH24-004",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH24-006",
+        "visibility": "Internal Only",
+        "implementationStatus": "Proposed / Open",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH24-007",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH25-001",
+        "visibility": "Research & Development",
+        "implementationStatus": "R&D Concept",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH25-002",
+        "visibility": "Internal Only",
+        "implementationStatus": "R&D Concept",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH25-EX",
+        "visibility": "Research & Development",
+        "implementationStatus": "R&D Concept",
+        "approvalStatus": "draft"
+      },
+      {
+        "id": "VIS-CH25-IM",
+        "visibility": "Research & Development",
+        "implementationStatus": "R&D Concept",
+        "approvalStatus": "draft"
+      },
+      {
+        "id": "VIS-CH25-QA",
+        "visibility": "Research & Development",
+        "implementationStatus": "R&D Concept",
+        "approvalStatus": "draft"
+      },
+      {
+        "id": "VIS-CH26-005",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH28-001",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH28-002",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH28-003",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH28-QA",
+        "visibility": "Founder Review Required",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "draft"
+      },
+      {
+        "id": "VIS-CH29-001",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH29-002",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH29-003",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "pending_review"
+      },
+      {
+        "id": "VIS-CH29-QA",
+        "visibility": "Internal Only",
+        "implementationStatus": "Approved Vision",
+        "approvalStatus": "draft"
+      }
+    ]
+  },
+  "summary": {
+    "totalCatalogPlanned": 304,
+    "approvedExportableCount": 9,
+    "excludedCount": 295,
+    "founderReviewExcludedCount": 15,
+    "rdBlockedCount": 5,
+    "plannedNotGeneratedCount": 294
+  },
+  "assets": [
+    {
+      "id": "VIS-PILOT-001",
+      "title": "The Complete ADINCI Ecosystem",
+      "titleKey": "eco.title",
+      "subtitle": "One connected geospatial interface linking Advertising, Commerce & Services, and Community & Civic systems",
+      "ecosystem": "geospatial-advertising",
+      "sector": "01. Vision & Unified Ecosystem",
+      "feature": "One Connected Geospatial Ecosystem",
+      "subFeature": "World-to-Map Three-Pillar Architecture",
+      "description": "Explains how ADINCI (Ad In Circle) transforms physical locations into an interactive digital layer connecting three synergistic economic and social pillars over one synchronized map, identity, messaging, navigation, and governance core.",
+      "sourceDocumentSection": "Chapter 01 & Chapter 27 | Oct 2026 Presentation; V15 Items 22–35",
+      "semanticKeywords": [
+        "ecosystem",
+        "overview",
+        "vision",
+        "unified map",
+        "three pillars",
+        "ad in circle",
+        "architecture"
+      ],
+      "investorQuestions": [
+        "What is ADINCI in one visual?",
+        "How do advertising, commerce, services, and community connect instead of being separate apps?",
+        "Which parts are demonstrated vs. approved product vision?"
+      ],
+      "voiceGuidance": "Start at Stage 0 on the global canvas. Trigger Stage 1 for Geospatial Advertising, Stage 2 for Commerce & Services, Stage 3 for Community & Civic Intelligence, and Stage 4 to spotlight the shared Living Map core. Remind investors that network growth and accessibility conformance are design objectives, not unmeasured claims.",
+      "presentationSequence": 1,
+      "format": "Interactive Ecosystem Map",
+      "templateId": "pilot-ecosystem",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": false,
+      "version": "1.0.0",
+      "filePath": "assets/01-vision-ecosystem/VIS-PILOT-001/scene.svg",
+      "componentPath": "assets/01-vision-ecosystem/VIS-PILOT-001/component.js",
+      "thumbnailPath": "assets/01-vision-ecosystem/VIS-PILOT-001/thumbnail.svg",
+      "animationPath": "assets/01-vision-ecosystem/VIS-PILOT-001/animation.json",
+      "metadataPath": "assets/01-vision-ecosystem/VIS-PILOT-001/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "stage-global",
+          "labelKey": "eco.stage.0",
+          "fallbackLabel": "Global Geospatial Canvas",
+          "descriptionKey": "eco.stage.0",
+          "fallbackDescription": "Physical cities transformed into an interactive digital geospatial canvas.",
+          "focusElementIds": [
+            "eco-core-map"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 1,
+          "id": "stage-ads",
+          "labelKey": "eco.stage.1",
+          "fallbackLabel": "Advertising & Digital Zones",
+          "descriptionKey": "eco.stage.1",
+          "fallbackDescription": "Advertisers, digital zone operators, and users connect through location-relevant engagement.",
+          "focusElementIds": [
+            "eco-pillar-ads",
+            "eco-link-ads"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "stage-commerce",
+          "labelKey": "eco.stage.2",
+          "fallbackLabel": "Commerce, Stores & Services",
+          "descriptionKey": "eco.stage.2",
+          "fallbackDescription": "Zone Stores, Enterprise catalogs, local professionals, and live personal shopping.",
+          "focusElementIds": [
+            "eco-pillar-commerce",
+            "eco-link-commerce"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 3,
+          "id": "stage-community",
+          "labelKey": "eco.stage.3",
+          "fallbackLabel": "Community Helper, Volunteering & Civic Layer",
+          "descriptionKey": "eco.stage.3",
+          "fallbackDescription": "Direct assistance, Charity Zones, volunteering initiatives, and civic safety reporting.",
+          "focusElementIds": [
+            "eco-pillar-community",
+            "eco-link-community"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 4,
+          "id": "stage-unified",
+          "labelKey": "eco.stage.4",
+          "fallbackLabel": "One Synchronized Ecosystem",
+          "descriptionKey": "eco.stage.4",
+          "fallbackDescription": "Shared phone-first identity, navigation, messaging, governance, and real-time map sync.",
+          "focusElementIds": [
+            "eco-core-map",
+            "eco-shared-infra"
+          ],
+          "durationMs": 3600
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "eco-core-map",
+          "label": "Unified Living Map Core",
+          "category": "Core"
+        },
+        {
+          "id": "eco-pillar-ads",
+          "label": "Pillar 1: Geospatial Advertising",
+          "category": "Pillar"
+        },
+        {
+          "id": "eco-pillar-commerce",
+          "label": "Pillar 2: Commerce & Services",
+          "category": "Pillar"
+        },
+        {
+          "id": "eco-pillar-community",
+          "label": "Pillar 3: Community & Civic",
+          "category": "Pillar"
+        },
+        {
+          "id": "eco-shared-infra",
+          "label": "Shared Infrastructure Layer",
+          "category": "Infrastructure"
+        },
+        {
+          "id": "eco-status-legend",
+          "label": "Live vs. Vision Status Legend",
+          "category": "Governance"
+        }
+      ],
+      "controllableElementIds": [
+        "eco-core-map",
+        "eco-pillar-ads",
+        "eco-pillar-commerce",
+        "eco-pillar-community",
+        "eco-shared-infra",
+        "eco-status-legend"
+      ],
+      "parameters": [
+        {
+          "key": "activeLayer",
+          "label": "Map Layer Focus",
+          "type": "select",
+          "value": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "All Ecosystems Active"
+            },
+            {
+              "value": "ads",
+              "label": "Advertising Zones Only"
+            },
+            {
+              "value": "commerce",
+              "label": "Stores & Services Only"
+            },
+            {
+              "value": "community",
+              "label": "Community & Civic Only"
+            }
+          ]
+        },
+        {
+          "key": "showStatusBadges",
+          "label": "Show Vision vs. Live Labels",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "eco.title",
+        "eco.pillar.ads",
+        "eco.pillar.commerce",
+        "eco.pillar.community",
+        "eco.core"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-002",
+        "VIS-PILOT-004",
+        "VIS-PILOT-008"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-002",
+      "title": "Animated Geofencing Technology",
+      "titleKey": "geo.title",
+      "subtitle": "Virtual boundaries (Micro-Zone, Macro-Zone, Charity Hexagon, Civic Pin), user entry, discovery & verified completion",
+      "ecosystem": "geospatial-advertising",
+      "sector": "03. Geofencing & Digital Zones",
+      "feature": "Geofencing & Zone Taxonomy",
+      "subFeature": "Entry Detection vs. Qualifying Action Completion",
+      "description": "Simulates a modern city grid with distinct ADINCI geometries: square Micro-Zone, circular Macro-Zone, hexagonal Charity Zone, and independent Civic Pin. Animates a consented mobile user crossing a boundary, discovering an eligible ad, completing the required action, and unlocking verified reward eligibility.",
+      "sourceDocumentSection": "Chapter 03 & Chapter 11 | Oct Presentation; V15 Items 13, 15, 19, 25, 26",
+      "semanticKeywords": [
+        "geofencing",
+        "micro-zone",
+        "macro-zone",
+        "boundary",
+        "gps",
+        "discovery",
+        "reward",
+        "hexagonal"
+      ],
+      "investorQuestions": [
+        "How does ADINCI geofencing actually work on the street?",
+        "What is the difference between a Micro-Zone, a Macro-Zone, and a Charity Zone?",
+        "Does a user get paid simply for walking past a zone?"
+      ],
+      "voiceGuidance": "Highlight the distinct shapes first: Micro-Zones are square/rectangular commercial placements, Macro-Zones cover broader circular areas, Charity Zones are hexagonal, and Civic Pins are independent of commercial rights. Emphasize at Stage 3 that entering a boundary only makes the ad discoverable — reward requires verified completion.",
+      "presentationSequence": 2,
+      "format": "Animated Geofence Simulation",
+      "templateId": "pilot-geofencing",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/03-geofencing-zones/VIS-PILOT-002/scene.svg",
+      "componentPath": "assets/03-geofencing-zones/VIS-PILOT-002/component.js",
+      "thumbnailPath": "assets/03-geofencing-zones/VIS-PILOT-002/thumbnail.svg",
+      "animationPath": "assets/03-geofencing-zones/VIS-PILOT-002/animation.json",
+      "metadataPath": "assets/03-geofencing-zones/VIS-PILOT-002/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "geo-stage-city",
+          "labelKey": "geo.title",
+          "fallbackLabel": "City Grid & Four Zone Geometries",
+          "descriptionKey": "geo.title",
+          "fallbackDescription": "Micro-Zone square, Macro-Zone circle, Charity Hexagon, and independent Civic Pin.",
+          "focusElementIds": [
+            "geo-micro-zone",
+            "geo-macro-zone",
+            "geo-charity-hex",
+            "geo-civic-pin"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "id": "geo-stage-approach",
+          "labelKey": "geo.user",
+          "fallbackLabel": "User Approaches Boundary",
+          "descriptionKey": "geo.user",
+          "fallbackDescription": "Consented mobile device approaches the virtual Micro-Zone perimeter.",
+          "focusElementIds": [
+            "geo-user-marker",
+            "geo-trajectory"
+          ],
+          "durationMs": 2800
+        },
+        {
+          "index": 2,
+          "id": "geo-stage-entry",
+          "labelKey": "geo.ad_card",
+          "fallbackLabel": "Boundary Crossing & Ad Discovery",
+          "descriptionKey": "geo.ad_card",
+          "fallbackDescription": "Qualifying entry triggers eligible campaign discovery on the user device.",
+          "focusElementIds": [
+            "geo-micro-zone",
+            "geo-ad-popup",
+            "geo-user-marker"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 3,
+          "id": "geo-stage-action",
+          "labelKey": "geo.notice",
+          "fallbackLabel": "Qualifying Action Completed",
+          "descriptionKey": "geo.notice",
+          "fallbackDescription": "User completes the required ad engagement; server validates deduplication and eligibility.",
+          "focusElementIds": [
+            "geo-ad-popup",
+            "geo-verification-check"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 4,
+          "id": "geo-stage-reward",
+          "labelKey": "geo.reward",
+          "fallbackLabel": "Verified Reward Issued",
+          "descriptionKey": "geo.reward",
+          "fallbackDescription": "Eligible ADINCI Coins credited to user balance after verified completion.",
+          "focusElementIds": [
+            "geo-reward-badge",
+            "geo-user-marker"
+          ],
+          "durationMs": 3000
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "geo-micro-zone",
+          "label": "Micro-Zone (Commercial Square)",
+          "category": "Zone"
+        },
+        {
+          "id": "geo-macro-zone",
+          "label": "Macro-Zone (Circular Coverage)",
+          "category": "Zone"
+        },
+        {
+          "id": "geo-charity-hex",
+          "label": "Charity Zone (Hexagon)",
+          "category": "Zone"
+        },
+        {
+          "id": "geo-civic-pin",
+          "label": "Civic Safety Pin (Non-Commercial)",
+          "category": "Civic"
+        },
+        {
+          "id": "geo-user-marker",
+          "label": "Moving User Marker",
+          "category": "Actor"
+        },
+        {
+          "id": "geo-ad-popup",
+          "label": "Discovered Ad Notification",
+          "category": "UI"
+        },
+        {
+          "id": "geo-reward-badge",
+          "label": "Verified Reward Issuance",
+          "category": "Outcome"
+        }
+      ],
+      "controllableElementIds": [
+        "geo-micro-zone",
+        "geo-macro-zone",
+        "geo-charity-hex",
+        "geo-civic-pin",
+        "geo-user-marker",
+        "geo-ad-popup",
+        "geo-reward-badge"
+      ],
+      "parameters": [
+        {
+          "key": "mapStyle",
+          "label": "Map View Style",
+          "type": "select",
+          "value": "standard3d",
+          "options": [
+            {
+              "value": "standard3d",
+              "label": "Mapbox Standard 3D (Concept)"
+            },
+            {
+              "value": "satellite",
+              "label": "Flat Satellite View"
+            }
+          ]
+        },
+        {
+          "key": "zoneRadiusLabel",
+          "label": "Illustrative Macro Radius (m)",
+          "type": "number",
+          "value": 350,
+          "min": 100,
+          "max": 1000,
+          "step": 50,
+          "unit": "m (hypothetical)",
+          "hypothetical": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "geo.title",
+        "geo.micro",
+        "geo.macro",
+        "geo.charity",
+        "geo.civic",
+        "geo.user",
+        "geo.ad_card",
+        "geo.reward",
+        "geo.notice"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-001",
+        "VIS-PILOT-003",
+        "VIS-PILOT-010"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-003",
+      "title": "Advertising Capture vs. Visit Destination",
+      "titleKey": "visit.title",
+      "subtitle": "Decoupled capture area (Aziza zone) and real-world Visit destination (Spring Coffee) with verified dwell & offline sync",
+      "ecosystem": "geospatial-advertising",
+      "sector": "04. Advertising Lifecycle & Visit Ads",
+      "feature": "Destination-Based Visit Ads",
+      "subFeature": "Capture-Destination Separation & Dwell Verification",
+      "description": "Visualizes how ADINCI separates the zone where a user discovers a Visit Ad (e.g. Aziza capture zone) from the physical business destination (Spring Coffee). Shows Direction navigation, 1-minute dwell verification ring, and the distinction between local offline recording and server-verified completion.",
+      "sourceDocumentSection": "Chapter 04 & V15 Item 15 | V15 Item 15 (Destination-Based Visits)",
+      "semanticKeywords": [
+        "visit ad",
+        "capture zone",
+        "destination",
+        "spring coffee",
+        "dwell time",
+        "offline sync",
+        "foot traffic"
+      ],
+      "investorQuestions": [
+        "How does ADINCI drive real foot traffic to a shop from another part of town?",
+        "What stops a user from spoofing a visit or claiming reward offline?",
+        "Does a verified visit prove a customer bought something?"
+      ],
+      "voiceGuidance": "Walk through Stage 0 (Capture in Zone A) to Stage 2 (Direction navigation to Spring Coffee) to Stage 3 (1-minute verified dwell). Toggle Offline Mode if asked about connectivity: explain that offline events record locally as Pending and only confirm after server verification. Clarify that a visit is not proof of purchase.",
+      "presentationSequence": 3,
+      "format": "Animated User Journey",
+      "templateId": "pilot-visit-ad",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/04-advertising-lifecycle/VIS-PILOT-003/scene.svg",
+      "componentPath": "assets/04-advertising-lifecycle/VIS-PILOT-003/component.js",
+      "thumbnailPath": "assets/04-advertising-lifecycle/VIS-PILOT-003/thumbnail.svg",
+      "animationPath": "assets/04-advertising-lifecycle/VIS-PILOT-003/animation.json",
+      "metadataPath": "assets/04-advertising-lifecycle/VIS-PILOT-003/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "visit-stage-capture",
+          "labelKey": "visit.capture",
+          "fallbackLabel": "Capture Ad in Zone A",
+          "descriptionKey": "visit.capture",
+          "fallbackDescription": "User discovers Spring Coffee Visit Ad while inside an eligible capture zone.",
+          "focusElementIds": [
+            "visit-capture-zone",
+            "visit-ad-card"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "id": "visit-stage-direction",
+          "labelKey": "visit.route",
+          "fallbackLabel": "Direction & Route Navigation",
+          "descriptionKey": "visit.route",
+          "fallbackDescription": "User taps Direction; route opens to the separate destination zone (offline download optional).",
+          "focusElementIds": [
+            "visit-nav-path",
+            "visit-capture-zone",
+            "visit-dest-zone"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "visit-stage-dwell",
+          "labelKey": "visit.dwell",
+          "fallbackLabel": "Arrival & Verified Dwell Period",
+          "descriptionKey": "visit.dwell",
+          "fallbackDescription": "User enters Spring Coffee perimeter and stays for the required dwell window (1 min example).",
+          "focusElementIds": [
+            "visit-dest-zone",
+            "visit-dwell-ring"
+          ],
+          "durationMs": 3400
+        },
+        {
+          "index": 3,
+          "id": "visit-stage-verify",
+          "labelKey": "visit.confirmed",
+          "fallbackLabel": "Server Validation & Reward",
+          "descriptionKey": "visit.confirmed",
+          "fallbackDescription": "Server checks campaign validity, event sequence, GPS/dwell integrity, and deduplication.",
+          "focusElementIds": [
+            "visit-server-gate",
+            "visit-reward-status"
+          ],
+          "durationMs": 3000
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "visit-capture-zone",
+          "label": "Capture Area (Zone A)",
+          "category": "Zone"
+        },
+        {
+          "id": "visit-dest-zone",
+          "label": "Visit Destination (Spring Coffee)",
+          "category": "Destination"
+        },
+        {
+          "id": "visit-nav-path",
+          "label": "Direction Navigation Path",
+          "category": "Navigation"
+        },
+        {
+          "id": "visit-dwell-ring",
+          "label": "Dwell Verification Timer",
+          "category": "Verification"
+        },
+        {
+          "id": "visit-server-gate",
+          "label": "Server Fraud & Sync Gate",
+          "category": "Verification"
+        },
+        {
+          "id": "visit-reward-status",
+          "label": "Reward Eligibility Status",
+          "category": "Outcome"
+        }
+      ],
+      "controllableElementIds": [
+        "visit-capture-zone",
+        "visit-dest-zone",
+        "visit-nav-path",
+        "visit-dwell-ring",
+        "visit-server-gate",
+        "visit-reward-status"
+      ],
+      "parameters": [
+        {
+          "key": "dwellSeconds",
+          "label": "Required Dwell Duration",
+          "type": "number",
+          "value": 60,
+          "min": 30,
+          "max": 300,
+          "step": 30,
+          "unit": "sec (example)",
+          "hypothetical": true
+        },
+        {
+          "key": "offlineMode",
+          "label": "Simulate Offline Capture + Later Sync",
+          "type": "boolean",
+          "value": false
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "visit.title",
+        "visit.capture",
+        "visit.destination",
+        "visit.route",
+        "visit.dwell",
+        "visit.offline",
+        "visit.confirmed"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-002",
+        "VIS-PILOT-005",
+        "VIS-PILOT-006"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-005",
+      "title": "Discount QR Code & Voucher Gifting",
+      "titleKey": "qr.title",
+      "subtitle": "Acquisition funnel, transferable gift flow, atomic QR rotation & One User · One Campaign · One Voucher enforcement",
+      "ecosystem": "financial-loyalty",
+      "sector": "07. Discount QR & Vouchers",
+      "feature": "Transferable Discount Vouchers",
+      "subFeature": "Atomic Transfer & Eligibility Guard",
+      "description": "Illustrates customer acquisition via Discount QR Code and the documented perfume voucher gifting scenario. Demonstrates atomic server-validated QR rotation, expiry preservation, retention of viewing reward by the original viewer, and interactive rejection when a recipient already held, used, or gifted a voucher for that campaign.",
+      "sourceDocumentSection": "Chapter 07 & V15 Item 31 | V15 Item 31 (Transferable Discount QR Codes)",
+      "semanticKeywords": [
+        "discount qr",
+        "voucher",
+        "gift",
+        "transfer",
+        "one user one campaign",
+        "checker",
+        "acquisition"
+      ],
+      "investorQuestions": [
+        "What happens if a user receives a discount for a product they do not personally buy?",
+        "How does ADINCI prevent voucher duplication or farming via gifting?",
+        "Does gifting create a second cash reward?"
+      ],
+      "voiceGuidance": "Use the women’s perfume example from V15 Item 31. Step through acquisition, gifting, atomic QR invalidation/rotation, and in-store verification. Toggle Recipient Status to demonstrate how the One User · One Campaign · One Voucher rule safely rejects ineligible transfers while leaving the voucher intact with the sender.",
+      "presentationSequence": 5,
+      "format": "Interactive State Machine",
+      "templateId": "pilot-discount-qr",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/07-discount-vouchers/VIS-PILOT-005/scene.svg",
+      "componentPath": "assets/07-discount-vouchers/VIS-PILOT-005/component.js",
+      "thumbnailPath": "assets/07-discount-vouchers/VIS-PILOT-005/thumbnail.svg",
+      "animationPath": "assets/07-discount-vouchers/VIS-PILOT-005/animation.json",
+      "metadataPath": "assets/07-discount-vouchers/VIS-PILOT-005/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "qr-stage-earn",
+          "labelKey": "qr.sender",
+          "fallbackLabel": "Ad Completion & Voucher Issued",
+          "descriptionKey": "qr.sender",
+          "fallbackDescription": "Viewer completes Discount QR ad (e.g. women’s perfume), keeps viewing reward, and gets voucher in My Vouchers.",
+          "focusElementIds": [
+            "qr-sender-card",
+            "qr-old-token"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "id": "qr-stage-check",
+          "labelKey": "qr.rule",
+          "fallbackLabel": "Server Eligibility Gate",
+          "descriptionKey": "qr.rule",
+          "fallbackDescription": "Server checks One User · One Campaign · One Voucher ledger before allowing atomic transfer.",
+          "focusElementIds": [
+            "qr-eligibility-gate",
+            "qr-sender-card",
+            "qr-recipient-card"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "qr-stage-rotate",
+          "labelKey": "qr.new_code",
+          "fallbackLabel": "Atomic QR Rotation & Transfer",
+          "descriptionKey": "qr.new_code",
+          "fallbackDescription": "Old QR and manual code invalidate permanently; new recipient-bound QR issues with original expiry.",
+          "focusElementIds": [
+            "qr-old-token",
+            "qr-new-token",
+            "qr-recipient-card"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 3,
+          "id": "qr-stage-redeem",
+          "labelKey": "qr.checker",
+          "fallbackLabel": "In-Store Checker Redemption",
+          "descriptionKey": "qr.checker",
+          "fallbackDescription": "Authorized branch checker scans recipient QR, confirms single redemption, and updates campaign analytics.",
+          "focusElementIds": [
+            "qr-checker-node",
+            "qr-new-token"
+          ],
+          "durationMs": 3000
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "qr-sender-card",
+          "label": "Original Viewer Card",
+          "category": "Actor"
+        },
+        {
+          "id": "qr-eligibility-gate",
+          "label": "One-Voucher Eligibility Engine",
+          "category": "Rule"
+        },
+        {
+          "id": "qr-old-token",
+          "label": "Sender Original QR Token",
+          "category": "Security"
+        },
+        {
+          "id": "qr-new-token",
+          "label": "Rotated Recipient QR Token",
+          "category": "Security"
+        },
+        {
+          "id": "qr-recipient-card",
+          "label": "Gift Recipient Card",
+          "category": "Actor"
+        },
+        {
+          "id": "qr-checker-node",
+          "label": "Authorized Branch Checker",
+          "category": "Merchant"
+        }
+      ],
+      "controllableElementIds": [
+        "qr-sender-card",
+        "qr-eligibility-gate",
+        "qr-old-token",
+        "qr-new-token",
+        "qr-recipient-card",
+        "qr-checker-node"
+      ],
+      "parameters": [
+        {
+          "key": "recipientEligibility",
+          "label": "Recipient Campaign History",
+          "type": "select",
+          "value": "eligible",
+          "options": [
+            {
+              "value": "eligible",
+              "label": "Eligible (No Prior Voucher)"
+            },
+            {
+              "value": "already_held",
+              "label": "Ineligible (Already Holds Voucher)"
+            },
+            {
+              "value": "previously_used",
+              "label": "Ineligible (Previously Redeemed)"
+            },
+            {
+              "value": "previously_gifted",
+              "label": "Ineligible (Previously Gifted)"
+            }
+          ]
+        },
+        {
+          "key": "allowTransfer",
+          "label": "Campaign Allows Transfer",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "qr.title",
+        "qr.sender",
+        "qr.recipient",
+        "qr.old_code",
+        "qr.new_code",
+        "qr.checker",
+        "qr.rule",
+        "qr.rejected"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-003",
+        "VIS-PILOT-006"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-006",
+      "title": "Merchant Coin Redemption & Retention",
+      "titleKey": "redeem.title",
+      "subtitle": "Same-merchant reward accumulation (6 Spring Coffee ads → TND 10), branch Purchase QR & post-settlement ad reinvestment",
+      "ecosystem": "financial-loyalty",
+      "sector": "08. Merchant Coin Redemption",
+      "feature": "Merchant-Specific Reward Redemption",
+      "subFeature": "Loyalty Retention Loop & Reinvestment Boundary",
+      "description": "Visualizes how Merchant Coin Redemption turns repeated views into customer retention without duplicating rewards or mixing advertiser balances. Tracks six Spring Coffee ads accumulating TND 10 equivalent in a merchant-isolated bucket, verified via short-lived branch Purchase QR, with optional post-settlement budget reassignment.",
+      "sourceDocumentSection": "Chapter 08 & V15 Item 21 | V15 Item 21 (Merchant Coin Redemption)",
+      "semanticKeywords": [
+        "merchant redemption",
+        "loyalty",
+        "retention",
+        "spring coffee",
+        "purchase qr",
+        "reinvestment",
+        "bucket"
+      ],
+      "investorQuestions": [
+        "How is Merchant Coin Redemption different from Discount QR Codes?",
+        "Can a user spend rewards earned from Competitor B inside Store A?",
+        "Does merchant reinvestment create double counting in platform revenue?"
+      ],
+      "voiceGuidance": "Contrast Acquisition (Discount QR) with Retention (Merchant Coin Redemption). Highlight the isolated advertiser bucket: rewards from other advertisers are blocked at Spring Coffee. Emphasize that spending uses the existing earned balance once, and reinvesting owed settlement is not counted as a new deposit.",
+      "presentationSequence": 6,
+      "format": "Interactive Process Diagram",
+      "templateId": "pilot-merchant-redemption",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/08-merchant-redemption/VIS-PILOT-006/scene.svg",
+      "componentPath": "assets/08-merchant-redemption/VIS-PILOT-006/component.js",
+      "thumbnailPath": "assets/08-merchant-redemption/VIS-PILOT-006/thumbnail.svg",
+      "animationPath": "assets/08-merchant-redemption/VIS-PILOT-006/animation.json",
+      "metadataPath": "assets/08-merchant-redemption/VIS-PILOT-006/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "redeem-stage-earn",
+          "labelKey": "redeem.ads",
+          "fallbackLabel": "Accumulate Same-Merchant Ad Rewards",
+          "descriptionKey": "redeem.ads",
+          "fallbackDescription": "User completes multiple eligible Spring Coffee ads across zones (e.g. 6 ads = TND 10 equivalent).",
+          "focusElementIds": [
+            "redeem-ads-stack",
+            "redeem-merchant-bucket"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "id": "redeem-stage-isolation",
+          "labelKey": "redeem.other",
+          "fallbackLabel": "Strict Advertiser Bucket Isolation",
+          "descriptionKey": "redeem.other",
+          "fallbackDescription": "Rewards funded by other advertisers remain isolated and cannot be redeemed at Spring Coffee.",
+          "focusElementIds": [
+            "redeem-merchant-bucket",
+            "redeem-other-bucket"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 2,
+          "id": "redeem-stage-checkout",
+          "labelKey": "redeem.pos",
+          "fallbackLabel": "Authorized Branch Purchase QR",
+          "descriptionKey": "redeem.pos",
+          "fallbackDescription": "Authorized staff generates short-lived Purchase QR; user scans & confirms; server debits once.",
+          "focusElementIds": [
+            "redeem-staff-qr",
+            "redeem-server-debit"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 3,
+          "id": "redeem-stage-reinvest",
+          "labelKey": "redeem.reinvest",
+          "fallbackLabel": "Optional Post-Settlement Reinvestment",
+          "descriptionKey": "redeem.reinvest",
+          "fallbackDescription": "Settled merchant balance may optionally fund future campaigns without double-counting deposits.",
+          "focusElementIds": [
+            "redeem-reinvest-loop",
+            "redeem-server-debit"
+          ],
+          "durationMs": 3200
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "redeem-ads-stack",
+          "label": "Completed Same-Merchant Ads",
+          "category": "Accumulation"
+        },
+        {
+          "id": "redeem-merchant-bucket",
+          "label": "Spring Coffee Eligible Bucket",
+          "category": "Ledger"
+        },
+        {
+          "id": "redeem-other-bucket",
+          "label": "Other Advertiser Isolated Bucket",
+          "category": "Boundary"
+        },
+        {
+          "id": "redeem-staff-qr",
+          "label": "Branch Staff Purchase QR",
+          "category": "Checkout"
+        },
+        {
+          "id": "redeem-server-debit",
+          "label": "Single Server-Verified Debit",
+          "category": "Settlement"
+        },
+        {
+          "id": "redeem-reinvest-loop",
+          "label": "Post-Settlement Ad Reinvestment",
+          "category": "Retention"
+        }
+      ],
+      "controllableElementIds": [
+        "redeem-ads-stack",
+        "redeem-merchant-bucket",
+        "redeem-other-bucket",
+        "redeem-staff-qr",
+        "redeem-server-debit",
+        "redeem-reinvest-loop"
+      ],
+      "parameters": [
+        {
+          "key": "completedAds",
+          "label": "Completed Merchant Ads",
+          "type": "number",
+          "value": 6,
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "unit": "ads (example)",
+          "hypothetical": true
+        },
+        {
+          "key": "tndPerAd",
+          "label": "Illustrative Reward / Ad",
+          "type": "number",
+          "value": 1.67,
+          "min": 0.5,
+          "max": 5,
+          "step": 0.25,
+          "unit": "TND eq.",
+          "hypothetical": true
+        },
+        {
+          "key": "reinvestEnabled",
+          "label": "Reassign Settled Amount to Ads",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "redeem.title",
+        "redeem.ads",
+        "redeem.bucket",
+        "redeem.other",
+        "redeem.pos",
+        "redeem.debit",
+        "redeem.reinvest"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-004",
+        "VIS-PILOT-005",
+        "VIS-PILOT-007"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-007",
+      "title": "Commerce & Live Personal Shopping",
+      "titleKey": "comm.title",
+      "subtitle": "Zone/Enterprise stores, 4 fulfillment modes, multi-store live checklist, substitute approval & shopper financial capacity",
+      "ecosystem": "navigation-commerce-services",
+      "sector": "16. Delivery & Personal Shopping",
+      "feature": "Multi-Store Live Personal Shopping",
+      "subFeature": "Fulfillment Modes, Barcode Checklist, Capacity & Trusted Partners",
+      "description": "Animates end-to-end local commerce from discovering Zone Stores and Enterprise branches to building a multi-store mission (Aziza + Felfoul + Custom Unregistered Store). Highlights live item checking, unavailable substitute approval gate, worker financial advance capacity (e.g. TND 50 student cap), and Trusted Delivery Partner limits (e.g. TND 300).",
+      "sourceDocumentSection": "Chapter 15 & Chapter 16 | V15 Items 29.1–29.5",
+      "semanticKeywords": [
+        "commerce",
+        "zone store",
+        "enterprise catalog",
+        "personal shopper",
+        "multi-store",
+        "barcode",
+        "delivery",
+        "capacity"
+      ],
+      "investorQuestions": [
+        "How does ADINCI Commerce work for shops that are not even registered yet?",
+        "What happens if a grocery item is out of stock during live shopping?",
+        "How do student couriers handle cash limits safely?"
+      ],
+      "voiceGuidance": "Walk through the 4 fulfillment modes, then animate the multi-store route. Spotlight the Substitute Approval Gate (no silent cost additions) and adjust the Shopper Capacity slider to show how a student capping advances at TND 50 is matched safely while trusted partners can handle merchant-agreed COD limits without ADINCI acting as a lender.",
+      "presentationSequence": 7,
+      "format": "Animated User Journey",
+      "templateId": "pilot-commerce-shopping",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/15-commerce-shopping/VIS-PILOT-007/scene.svg",
+      "componentPath": "assets/15-commerce-shopping/VIS-PILOT-007/component.js",
+      "thumbnailPath": "assets/15-commerce-shopping/VIS-PILOT-007/thumbnail.svg",
+      "animationPath": "assets/15-commerce-shopping/VIS-PILOT-007/animation.json",
+      "metadataPath": "assets/15-commerce-shopping/VIS-PILOT-007/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "comm-stage-build",
+          "labelKey": "comm.store_a",
+          "fallbackLabel": "Multi-Store Order & Custom List",
+          "descriptionKey": "comm.store_a",
+          "fallbackDescription": "Customer combines Enterprise branch (Aziza), Zone Store (Felfoul), and a custom list for an unregistered shop.",
+          "focusElementIds": [
+            "comm-stop-aziza",
+            "comm-stop-felfoul",
+            "comm-stop-custom"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 1,
+          "id": "comm-stage-match",
+          "labelKey": "comm.capacity",
+          "fallbackLabel": "Capacity & Fulfillment Mode Matching",
+          "descriptionKey": "comm.capacity",
+          "fallbackDescription": "System matches order value against shopper’s voluntary advance capacity or merchant trusted partner list.",
+          "focusElementIds": [
+            "comm-capacity-meter",
+            "comm-shopper-node"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "comm-stage-live",
+          "labelKey": "comm.sub_gate",
+          "fallbackLabel": "Live Checklist & Substitute Approval",
+          "descriptionKey": "comm.sub_gate",
+          "fallbackDescription": "Shopper scans barcodes live; unavailable item pauses for customer photo/price approval before checkout.",
+          "focusElementIds": [
+            "comm-substitute-gate",
+            "comm-checklist"
+          ],
+          "durationMs": 3400
+        },
+        {
+          "index": 3,
+          "id": "comm-stage-deliver",
+          "labelKey": "comm.delivery",
+          "fallbackLabel": "Consented Delivery & Verified Completion",
+          "descriptionKey": "comm.delivery",
+          "fallbackDescription": "Live tracking active only during task; delivery confirmed, payment settled directly in Services V1.",
+          "focusElementIds": [
+            "comm-delivery-track",
+            "comm-customer-home"
+          ],
+          "durationMs": 3000
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "comm-stop-aziza",
+          "label": "Enterprise Branch (Aziza)",
+          "category": "Store"
+        },
+        {
+          "id": "comm-stop-felfoul",
+          "label": "Zone Store (Felfoul)",
+          "category": "Store"
+        },
+        {
+          "id": "comm-stop-custom",
+          "label": "Custom Unregistered Shop",
+          "category": "Store"
+        },
+        {
+          "id": "comm-capacity-meter",
+          "label": "Worker Financial Capacity Meter",
+          "category": "Matching"
+        },
+        {
+          "id": "comm-substitute-gate",
+          "label": "Substitute Approval Gate",
+          "category": "Verification"
+        },
+        {
+          "id": "comm-checklist",
+          "label": "Live Barcode Shopping Checklist",
+          "category": "Execution"
+        },
+        {
+          "id": "comm-delivery-track",
+          "label": "Consented Live Delivery Path",
+          "category": "Delivery"
+        }
+      ],
+      "controllableElementIds": [
+        "comm-stop-aziza",
+        "comm-stop-felfoul",
+        "comm-stop-custom",
+        "comm-capacity-meter",
+        "comm-substitute-gate",
+        "comm-checklist",
+        "comm-delivery-track"
+      ],
+      "parameters": [
+        {
+          "key": "fulfillmentMode",
+          "label": "Fulfillment Mode",
+          "type": "select",
+          "value": "personal_shopper",
+          "options": [
+            {
+              "value": "personal_shopper",
+              "label": "Customer-Selected Personal Shopper"
+            },
+            {
+              "value": "store_pickup",
+              "label": "In-Store Pickup"
+            },
+            {
+              "value": "store_staff",
+              "label": "Store Staff Delivery"
+            },
+            {
+              "value": "trusted_courier",
+              "label": "Merchant Trusted Partner"
+            }
+          ]
+        },
+        {
+          "key": "orderTotalTnd",
+          "label": "Illustrative Basket Value",
+          "type": "number",
+          "value": 45,
+          "min": 15,
+          "max": 350,
+          "step": 5,
+          "unit": "TND (example)",
+          "hypothetical": true
+        },
+        {
+          "key": "workerCapTnd",
+          "label": "Worker Advance Capacity Limit",
+          "type": "number",
+          "value": 50,
+          "min": 20,
+          "max": 300,
+          "step": 10,
+          "unit": "TND",
+          "hypothetical": true
+        },
+        {
+          "key": "substituteApproved",
+          "label": "Customer Approves Substitute",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "comm.title",
+        "comm.store_a",
+        "comm.store_b",
+        "comm.store_c",
+        "comm.shopper",
+        "comm.sub_gate",
+        "comm.capacity",
+        "comm.delivery"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-001",
+        "VIS-PILOT-006"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-008",
+      "title": "Community Helper & Smart Proximity Assistance",
+      "titleKey": "help.title",
+      "subtitle": "Decentralized direct aid, multi-goal rescue tracker, route-adjacent detour matching & privacy protection",
+      "ecosystem": "community-civic-governance",
+      "sector": "17. Community Helper & Humanitarian",
+      "feature": "Smart Proximity Assistance & Goal-Based Aid",
+      "subFeature": "Route Detour Matching & Non-Custodial Multi-Goal Cases",
+      "description": "Live geospatial simulation of Community Helper: a decentralized free assistance network requiring no mandatory charity intermediary. Demonstrates both roadside fuel assistance along a driver’s active route (configurable 5/10/20 min detour) and a multi-goal injured animal rescue (Transport + Clinic + Direct Off-Platform TND 2,000 support) with strict privacy masking.",
+      "sourceDocumentSection": "Chapter 11, Chapter 17 & Chapter 27 | V15 Items 23–25, 33.2",
+      "semanticKeywords": [
+        "community helper",
+        "assistance",
+        "animal rescue",
+        "route detour",
+        "humanitarian",
+        "multi-goal",
+        "privacy"
+      ],
+      "investorQuestions": [
+        "Does Community Helper require an NGO to approve every request?",
+        "How does ADINCI match helpers who are already driving nearby?",
+        "How do you protect vulnerable families’ home addresses and avoid holding donation funds?"
+      ],
+      "voiceGuidance": "Demonstrate the multi-goal case breakdown: three volunteers independently cover Transport, Clinic acceptance, and Direct off-platform clinic payment (separating Declared vs. Confirmed without ADINCI custody). Adjust the Route Detour slider to show Help Along Your Route matching, and emphasize emergency service precedence.",
+      "presentationSequence": 8,
+      "format": "Geospatial Operations Map",
+      "templateId": "pilot-community-helper",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/17-community-helper/VIS-PILOT-008/scene.svg",
+      "componentPath": "assets/17-community-helper/VIS-PILOT-008/component.js",
+      "thumbnailPath": "assets/17-community-helper/VIS-PILOT-008/thumbnail.svg",
+      "animationPath": "assets/17-community-helper/VIS-PILOT-008/animation.json",
+      "metadataPath": "assets/17-community-helper/VIS-PILOT-008/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "help-stage-post",
+          "labelKey": "help.case",
+          "fallbackLabel": "Case Posted with Privacy Mask",
+          "descriptionKey": "help.case",
+          "fallbackDescription": "Direct free assistance posted with approximate public radius; sensitive exact locations stay protected.",
+          "focusElementIds": [
+            "help-case-pin",
+            "help-privacy-shield"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "id": "help-stage-route",
+          "labelKey": "help.route_match",
+          "fallbackLabel": "Smart Proximity & Route Detour Matching",
+          "descriptionKey": "help.route_match",
+          "fallbackDescription": "Matches skills, availability, and consented route detour window (e.g. +5 / +10 / +20 min).",
+          "focusElementIds": [
+            "help-route-corridor",
+            "help-volunteer-car"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "help-stage-goals",
+          "labelKey": "help.goal_transport",
+          "fallbackLabel": "Independent Multi-Goal Fulfillment",
+          "descriptionKey": "help.goal_transport",
+          "fallbackDescription": "Separate participants cover Transport, Vet Clinic, and Direct Off-Platform Support without ADINCI custody.",
+          "focusElementIds": [
+            "help-goals-panel",
+            "help-clinic-node"
+          ],
+          "durationMs": 3400
+        },
+        {
+          "index": 3,
+          "id": "help-stage-close",
+          "labelKey": "help.goal_direct",
+          "fallbackLabel": "Verified Closure & Map Sync",
+          "descriptionKey": "help.goal_direct",
+          "fallbackDescription": "Commitments are distinct from completion; confirmed closure updates both the Living Map and specialist page.",
+          "focusElementIds": [
+            "help-goals-panel",
+            "help-case-pin"
+          ],
+          "durationMs": 3000
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "help-case-pin",
+          "label": "Active Community Case Pin",
+          "category": "Map"
+        },
+        {
+          "id": "help-privacy-shield",
+          "label": "Approximate Location Privacy Shield",
+          "category": "Safety"
+        },
+        {
+          "id": "help-route-corridor",
+          "label": "Help Along Your Route Corridor",
+          "category": "Navigation"
+        },
+        {
+          "id": "help-volunteer-car",
+          "label": "Matched Volunteer En Route",
+          "category": "Actor"
+        },
+        {
+          "id": "help-clinic-node",
+          "label": "Community Sponsored Clinic",
+          "category": "Partner"
+        },
+        {
+          "id": "help-goals-panel",
+          "label": "Multi-Goal Progress Tracker",
+          "category": "Workflow"
+        }
+      ],
+      "controllableElementIds": [
+        "help-case-pin",
+        "help-privacy-shield",
+        "help-route-corridor",
+        "help-volunteer-car",
+        "help-clinic-node",
+        "help-goals-panel"
+      ],
+      "parameters": [
+        {
+          "key": "detourMinutes",
+          "label": "Accepted Route Detour",
+          "type": "select",
+          "value": "10",
+          "options": [
+            {
+              "value": "5",
+              "label": "+5 min on route"
+            },
+            {
+              "value": "10",
+              "label": "+10 min detour"
+            },
+            {
+              "value": "20",
+              "label": "+20 min wide match"
+            }
+          ]
+        },
+        {
+          "key": "confirmedAidTnd",
+          "label": "Direct Off-Platform Confirmed Aid",
+          "type": "number",
+          "value": 1450,
+          "min": 0,
+          "max": 2000,
+          "step": 50,
+          "unit": "TND / 2,000",
+          "hypothetical": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "help.title",
+        "help.case",
+        "help.goal_transport",
+        "help.goal_vet",
+        "help.goal_direct",
+        "help.route_match",
+        "help.privacy"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-001",
+        "VIS-PILOT-009",
+        "VIS-PILOT-010"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-009",
+      "title": "Global Volunteering & Community Initiatives",
+      "titleKey": "vol.title",
+      "subtitle": "1,000 independent local Arbor Day initiatives rolling up into one deduplicated national campaign with survival follow-up",
+      "ecosystem": "community-civic-governance",
+      "sector": "20. Global Volunteering & Initiatives",
+      "feature": "Federated Volunteering & Mission Control",
+      "subFeature": "National Campaign Deduplication, Teams, Resources & Passport",
+      "description": "Visualizes how thousands of autonomous local teams, individuals, and organizations run Simple, Team, or Advanced initiatives without owning a leased zone, aggregating verified outcomes into national or global campaigns with zero double-counting, live QR attendance, resource tracking, and post-event survival verification.",
+      "sourceDocumentSection": "Chapter 20 & V15 Item 32 | V15 Items 32.1–32.4",
+      "semanticKeywords": [
+        "volunteering",
+        "initiatives",
+        "trees",
+        "arbor day",
+        "mission control",
+        "volunteer passport",
+        "deduplication"
+      ],
+      "investorQuestions": [
+        "How can a national campaign coordinate 1,000 local groups without central bottlenecks or double-counting?",
+        "How do you verify real impact instead of just counting RSVPs?",
+        "What motivates long-term volunteer retention?"
+      ],
+      "voiceGuidance": "Explain the three organizational tiers (Simple / Team / Advanced) using the Enfidha 1,000-tree example scaling to a 1,000-initiative national Arbor Day campaign. Spotlight that registration does not equal attendance, and follow-up watering tasks verify tree survival months later.",
+      "presentationSequence": 9,
+      "format": "Geospatial Operations Map",
+      "templateId": "pilot-volunteering",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/20-global-volunteering/VIS-PILOT-009/scene.svg",
+      "componentPath": "assets/20-global-volunteering/VIS-PILOT-009/component.js",
+      "thumbnailPath": "assets/20-global-volunteering/VIS-PILOT-009/thumbnail.svg",
+      "animationPath": "assets/20-global-volunteering/VIS-PILOT-009/animation.json",
+      "metadataPath": "assets/20-global-volunteering/VIS-PILOT-009/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "vol-stage-local",
+          "labelKey": "vol.local",
+          "fallbackLabel": "Autonomous Local Initiatives & Public QR",
+          "descriptionKey": "vol.local",
+          "fallbackDescription": "Individuals, teams, and NGOs launch local initiatives with shareable QR cards and no zone lease required.",
+          "focusElementIds": [
+            "vol-local-nodes",
+            "vol-qr-join"
+          ],
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "id": "vol-stage-mission",
+          "labelKey": "vol.mission",
+          "fallbackLabel": "Mission Control: Teams, Leaders & Resources",
+          "descriptionKey": "vol.mission",
+          "fallbackDescription": "Organizers assign planting, irrigation, transport, and first-aid teams; track pledged vs. delivered saplings.",
+          "focusElementIds": [
+            "vol-mission-tree",
+            "vol-resource-bars"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "vol-stage-rollup",
+          "labelKey": "vol.national",
+          "fallbackLabel": "Deduplicated National Campaign Rollup",
+          "descriptionKey": "vol.national",
+          "fallbackDescription": "Independent local events optionally join a national campaign; verified results aggregate with zero duplicates.",
+          "focusElementIds": [
+            "vol-national-hub",
+            "vol-local-nodes"
+          ],
+          "durationMs": 3400
+        },
+        {
+          "index": 3,
+          "id": "vol-stage-passport",
+          "labelKey": "vol.followup",
+          "fallbackLabel": "Survival Follow-Up & Volunteer Passport",
+          "descriptionKey": "vol.followup",
+          "fallbackDescription": "QR check-in verifies attendance; 3-month watering tasks confirm tree survival and issue verifiable Passport hours.",
+          "focusElementIds": [
+            "vol-survival-check",
+            "vol-passport-card"
+          ],
+          "durationMs": 3200
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "vol-national-hub",
+          "label": "National Deduplicated Rollup Hub",
+          "category": "Aggregation"
+        },
+        {
+          "id": "vol-local-nodes",
+          "label": "Autonomous Local Initiative Nodes",
+          "category": "Network"
+        },
+        {
+          "id": "vol-qr-join",
+          "label": "Public Initiative QR Card",
+          "category": "Acquisition"
+        },
+        {
+          "id": "vol-mission-tree",
+          "label": "Mission Control Role Tree",
+          "category": "Operations"
+        },
+        {
+          "id": "vol-resource-bars",
+          "label": "Pledged vs. Delivered Resources",
+          "category": "Logistics"
+        },
+        {
+          "id": "vol-survival-check",
+          "label": "3-Month Survival Follow-Up",
+          "category": "Impact"
+        },
+        {
+          "id": "vol-passport-card",
+          "label": "Volunteer Passport Credential",
+          "category": "Recognition"
+        }
+      ],
+      "controllableElementIds": [
+        "vol-national-hub",
+        "vol-local-nodes",
+        "vol-qr-join",
+        "vol-mission-tree",
+        "vol-resource-bars",
+        "vol-survival-check",
+        "vol-passport-card"
+      ],
+      "parameters": [
+        {
+          "key": "tierLevel",
+          "label": "Organization Tier",
+          "type": "select",
+          "value": "advanced",
+          "options": [
+            {
+              "value": "simple",
+              "label": "Simple (Direct Sign-Up)"
+            },
+            {
+              "value": "team",
+              "label": "Team (Self-Select Teams)"
+            },
+            {
+              "value": "advanced",
+              "label": "Advanced (Leaders, Shifts, Sites)"
+            }
+          ]
+        },
+        {
+          "key": "localInitiatives",
+          "label": "Participating Local Initiatives",
+          "type": "number",
+          "value": 1000,
+          "min": 10,
+          "max": 2000,
+          "step": 50,
+          "unit": "sites (hypothetical)",
+          "hypothetical": true
+        },
+        {
+          "key": "survivalRatePct",
+          "label": "Verified 3-Month Survival Rate",
+          "type": "number",
+          "value": 88,
+          "min": 50,
+          "max": 100,
+          "step": 2,
+          "unit": "% (simulated)",
+          "hypothetical": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "vol.title",
+        "vol.national",
+        "vol.local",
+        "vol.mission",
+        "vol.resources",
+        "vol.followup",
+        "vol.passport"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-008",
+        "VIS-PILOT-010"
+      ]
+    },
+    {
+      "id": "VIS-PILOT-010",
+      "title": "Charity Zones & Charity Advertising Revenue",
+      "titleKey": "char.title",
+      "subtitle": "Three-way comparison (Commercial vs. Community Mode vs. Hexagonal Charity Zone) & locked 100 / 0 / 0 revenue flow",
+      "ecosystem": "community-civic-governance",
+      "sector": "18. Community Mode & Charity Zones",
+      "feature": "Hexagonal Charity Zones & 100% Revenue Model",
+      "subFeature": "Zone Classification Distinction & Lawful Payout Gate",
+      "description": "Clarifies the structural and financial separation between an ordinary Commercial Zone, a commercial zone temporarily in Community Mode (e.g. Ramadan meals, standard commercial terms unchanged), and a free Hexagonal Charity Zone operated by a verified nonprofit where 100% of verified consumed ad value flows to the charity (0% user cash, 0% ADINCI commission), guarded by a lawful payout readiness gate.",
+      "sourceDocumentSection": "Chapter 18 & V15 Items 25–26 | V15 Items 25–26 (Community Mode & Charity Zones)",
+      "semanticKeywords": [
+        "charity zone",
+        "hexagon",
+        "100%",
+        "community mode",
+        "nonprofit",
+        "zero commission",
+        "payout gate"
+      ],
+      "investorQuestions": [
+        "How do charities raise money through ADINCI without platform custody of direct donations?",
+        "What is the difference between Community Mode and a Charity Zone?",
+        "What happens to unused campaign budget in a Charity Zone?"
+      ],
+      "voiceGuidance": "Compare all three zone types side by side at Stage 0. At Stage 2, emphasize the locked founder rule: 100% of verified consumed ad value goes to the charity, 0% to the user (who knowingly donates time), and 0% ADINCI commission. Clarify that unused budget is NOT converted into a donation and direct donations remain off-platform in V1.",
+      "presentationSequence": 10,
+      "format": "Comparison Matrix",
+      "templateId": "pilot-charity-zones",
+      "implementationStatus": "Approved Vision",
+      "publicVisibility": "Public Approved",
+      "approvalStatus": "approved",
+      "containsHypotheticalData": true,
+      "version": "1.0.0",
+      "filePath": "assets/18-charity-zones/VIS-PILOT-010/scene.svg",
+      "componentPath": "assets/18-charity-zones/VIS-PILOT-010/component.js",
+      "thumbnailPath": "assets/18-charity-zones/VIS-PILOT-010/thumbnail.svg",
+      "animationPath": "assets/18-charity-zones/VIS-PILOT-010/animation.json",
+      "metadataPath": "assets/18-charity-zones/VIS-PILOT-010/metadata.json",
+      "stages": [
+        {
+          "index": 0,
+          "id": "char-stage-compare",
+          "labelKey": "char.commercial",
+          "fallbackLabel": "Three Distinct Zone Classifications",
+          "descriptionKey": "char.commercial",
+          "fallbackDescription": "Commercial Zone vs. Community Mode (temporary free service, unchanged lease) vs. Hexagonal Charity Zone.",
+          "focusElementIds": [
+            "char-col-commercial",
+            "char-col-community",
+            "char-col-charity"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 1,
+          "id": "char-stage-participate",
+          "labelKey": "char.zero_user",
+          "fallbackLabel": "Three-Party Social Contribution",
+          "descriptionKey": "char.zero_user",
+          "fallbackDescription": "Advertiser funds budget, user knowingly donates attention (0% personal cash), ADINCI waives 0% commission.",
+          "focusElementIds": [
+            "char-flow-diagram",
+            "char-zero-badges"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 2,
+          "id": "char-stage-100pct",
+          "labelKey": "char.flow",
+          "fallbackLabel": "100% Verified Consumed Value to Charity",
+          "descriptionKey": "char.flow",
+          "fallbackDescription": "Example: TND 1,000 fully consumed = TND 1,000 equivalent in charity coins. Unused reserve is not a donation.",
+          "focusElementIds": [
+            "char-100-meter",
+            "char-unused-note"
+          ],
+          "durationMs": 3200
+        },
+        {
+          "index": 3,
+          "id": "char-stage-gate",
+          "labelKey": "char.gate",
+          "fallbackLabel": "Lawful Payout Readiness Gate",
+          "descriptionKey": "char.gate",
+          "fallbackDescription": "Withdrawable entitlements require verified charity status, lawful country payout path, and external fee resolution.",
+          "focusElementIds": [
+            "char-payout-gate",
+            "char-noncustodial-note"
+          ],
+          "durationMs": 3200
+        }
+      ],
+      "controllableElements": [
+        {
+          "id": "char-col-commercial",
+          "label": "Ordinary Commercial Zone",
+          "category": "Comparison"
+        },
+        {
+          "id": "char-col-community",
+          "label": "Community Mode Overlay",
+          "category": "Comparison"
+        },
+        {
+          "id": "char-col-charity",
+          "label": "Hexagonal Charity Zone",
+          "category": "Comparison"
+        },
+        {
+          "id": "char-flow-diagram",
+          "label": "100 / 0 / 0 Value Flow",
+          "category": "Finance"
+        },
+        {
+          "id": "char-zero-badges",
+          "label": "0% User / 0% Commission Rules",
+          "category": "Rule"
+        },
+        {
+          "id": "char-100-meter",
+          "label": "Verified Consumption Allocation",
+          "category": "Finance"
+        },
+        {
+          "id": "char-payout-gate",
+          "label": "Lawful Country Payout Gate",
+          "category": "Compliance"
+        }
+      ],
+      "controllableElementIds": [
+        "char-col-commercial",
+        "char-col-community",
+        "char-col-charity",
+        "char-flow-diagram",
+        "char-zero-badges",
+        "char-100-meter",
+        "char-payout-gate"
+      ],
+      "parameters": [
+        {
+          "key": "charityBudgetTnd",
+          "label": "Illustrative Charity Campaign Budget",
+          "type": "number",
+          "value": 1000,
+          "min": 200,
+          "max": 20000,
+          "step": 200,
+          "unit": "TND eq. (example)",
+          "hypothetical": true
+        },
+        {
+          "key": "consumedPct",
+          "label": "Verified Consumed Portion",
+          "type": "number",
+          "value": 100,
+          "min": 20,
+          "max": 100,
+          "step": 10,
+          "unit": "%",
+          "hypothetical": true
+        },
+        {
+          "key": "payoutPathApproved",
+          "label": "Country Lawful Payout Path Active",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "supportedLanguages": [
+        "en",
+        "ar",
+        "fr",
+        "it",
+        "zh",
+        "ru",
+        "de",
+        "es",
+        "pt",
+        "ja",
+        "ko",
+        "tr",
+        "hi",
+        "id"
+      ],
+      "translationKeys": [
+        "char.title",
+        "char.commercial",
+        "char.community_mode",
+        "char.charity_zone",
+        "char.flow",
+        "char.zero_user",
+        "char.zero_fee",
+        "char.gate"
+      ],
+      "relatedAssetIds": [
+        "VIS-PILOT-004",
+        "VIS-PILOT-008",
+        "VIS-PILOT-009"
+      ]
+    }
+  ],
+  "excludedAuditSummary": {
+    "note": "Internal, Confidential, Founder Review Required (including VIS-PILOT-004 unresolved commercial splits), Planned drafts, and R&D concepts (including ADINCI Guardian) are strictly excluded from public Ambassador exports and never auto-approved.",
+    "excludedCount": 295
+  }
+}

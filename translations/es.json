@@ -1,0 +1,21 @@
+{
+  "locale": "es",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "dir": "ltr",
+  "numberLocale": "es-ES",
+  "dictionary": {
+    "brand.title": "ADINCI — Ad In Circle",
+    "badge.hypothetical": "Ejemplo ilustrativo / hipotético",
+    "eco.title": "El ecosistema unificado ADINCI",
+    "geo.title": "Tecnología de geocercas animada",
+    "visit.title": "Zona de captura vs. Destino de visita",
+    "fin.title": "Flujos financieros publicitarios interactivos",
+    "qr.title": "Código QR de descuento y regalo de cupón",
+    "redeem.title": "Canje de monedas en comercios y retención",
+    "comm.title": "Comercio local y compras personales en vivo",
+    "help.title": "Community Helper y asistencia por proximidad",
+    "vol.title": "Voluntariado global e iniciativas comunitarias",
+    "char.title": "Zonas Benéficas y 100% de ingresos publicitarios"
+  }
+}

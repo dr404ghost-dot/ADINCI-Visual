@@ -1,0 +1,159 @@
+{
+  "assetId": "VIS-PILOT-007",
+  "templateId": "pilot-commerce-shopping",
+  "stages": [
+    {
+      "index": 0,
+      "id": "comm-stage-build",
+      "labelKey": "comm.store_a",
+      "fallbackLabel": "Multi-Store Order & Custom List",
+      "descriptionKey": "comm.store_a",
+      "fallbackDescription": "Customer combines Enterprise branch (Aziza), Zone Store (Felfoul), and a custom list for an unregistered shop.",
+      "focusElementIds": [
+        "comm-stop-aziza",
+        "comm-stop-felfoul",
+        "comm-stop-custom"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 1,
+      "id": "comm-stage-match",
+      "labelKey": "comm.capacity",
+      "fallbackLabel": "Capacity & Fulfillment Mode Matching",
+      "descriptionKey": "comm.capacity",
+      "fallbackDescription": "System matches order value against shopper’s voluntary advance capacity or merchant trusted partner list.",
+      "focusElementIds": [
+        "comm-capacity-meter",
+        "comm-shopper-node"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 2,
+      "id": "comm-stage-live",
+      "labelKey": "comm.sub_gate",
+      "fallbackLabel": "Live Checklist & Substitute Approval",
+      "descriptionKey": "comm.sub_gate",
+      "fallbackDescription": "Shopper scans barcodes live; unavailable item pauses for customer photo/price approval before checkout.",
+      "focusElementIds": [
+        "comm-substitute-gate",
+        "comm-checklist"
+      ],
+      "durationMs": 3400
+    },
+    {
+      "index": 3,
+      "id": "comm-stage-deliver",
+      "labelKey": "comm.delivery",
+      "fallbackLabel": "Consented Delivery & Verified Completion",
+      "descriptionKey": "comm.delivery",
+      "fallbackDescription": "Live tracking active only during task; delivery confirmed, payment settled directly in Services V1.",
+      "focusElementIds": [
+        "comm-delivery-track",
+        "comm-customer-home"
+      ],
+      "durationMs": 3000
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "comm-stop-aziza",
+      "label": "Enterprise Branch (Aziza)",
+      "category": "Store"
+    },
+    {
+      "id": "comm-stop-felfoul",
+      "label": "Zone Store (Felfoul)",
+      "category": "Store"
+    },
+    {
+      "id": "comm-stop-custom",
+      "label": "Custom Unregistered Shop",
+      "category": "Store"
+    },
+    {
+      "id": "comm-capacity-meter",
+      "label": "Worker Financial Capacity Meter",
+      "category": "Matching"
+    },
+    {
+      "id": "comm-substitute-gate",
+      "label": "Substitute Approval Gate",
+      "category": "Verification"
+    },
+    {
+      "id": "comm-checklist",
+      "label": "Live Barcode Shopping Checklist",
+      "category": "Execution"
+    },
+    {
+      "id": "comm-delivery-track",
+      "label": "Consented Live Delivery Path",
+      "category": "Delivery"
+    }
+  ],
+  "controllableElementIds": [
+    "comm-stop-aziza",
+    "comm-stop-felfoul",
+    "comm-stop-custom",
+    "comm-capacity-meter",
+    "comm-substitute-gate",
+    "comm-checklist",
+    "comm-delivery-track"
+  ],
+  "parameters": [
+    {
+      "key": "fulfillmentMode",
+      "label": "Fulfillment Mode",
+      "type": "select",
+      "value": "personal_shopper",
+      "options": [
+        {
+          "value": "personal_shopper",
+          "label": "Customer-Selected Personal Shopper"
+        },
+        {
+          "value": "store_pickup",
+          "label": "In-Store Pickup"
+        },
+        {
+          "value": "store_staff",
+          "label": "Store Staff Delivery"
+        },
+        {
+          "value": "trusted_courier",
+          "label": "Merchant Trusted Partner"
+        }
+      ]
+    },
+    {
+      "key": "orderTotalTnd",
+      "label": "Illustrative Basket Value",
+      "type": "number",
+      "value": 45,
+      "min": 15,
+      "max": 350,
+      "step": 5,
+      "unit": "TND (example)",
+      "hypothetical": true
+    },
+    {
+      "key": "workerCapTnd",
+      "label": "Worker Advance Capacity Limit",
+      "type": "number",
+      "value": 50,
+      "min": 20,
+      "max": 300,
+      "step": 10,
+      "unit": "TND",
+      "hypothetical": true
+    },
+    {
+      "key": "substituteApproved",
+      "label": "Customer Approves Substitute",
+      "type": "boolean",
+      "value": true
+    }
+  ]
+}

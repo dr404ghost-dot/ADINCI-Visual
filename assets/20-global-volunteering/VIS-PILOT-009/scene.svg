@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Global Volunteering &amp; National Initiatives" data-asset-id="VIS-PILOT-009" data-template="pilot-volunteering" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <text x="36" y="40" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="vol.title">Global Volunteering &amp; National Initiatives</text>
+  <text x="924" y="40" text-anchor="end" fill="#059669" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">TIER: ADVANCED · NO ZONE LEASE REQUIRED</text>
+  <g id="vol-national-hub" data-adinci-element="vol-national-hub" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="36" y="72" width="440" height="122" rx="14" fill="#0A192F" stroke="#0066FF" stroke-width="2" />
+    <text x="58" y="100" fill="#38BDF8" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">DEDUPLICATED NATIONAL CAMPAIGN ROLLUP</text>
+    <text x="58" y="128" fill="#FFFFFF" font-size="17" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">National Arbor Day · 1,000 Local Sites</text>
+    <text x="58" y="156" fill="#94A3B8" font-size="12">Autonomous local organizers keep full control · Zero double counting</text>
+    <text x="58" y="178" fill="#34D399" font-size="11.5" font-family="JetBrains Mono, monospace">Simulated Planted: 100,000 trees (Illustrative)</text>
+  </g>
+  <g id="vol-local-nodes" data-adinci-element="vol-local-nodes" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="36" y="214" width="440" height="164" rx="14" fill="#F8FAFC" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="56" y="240" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">LOCAL AUTONOMOUS INITIATIVES</text>
+    <g transform="translate(56, 258)"><rect width="124" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" /><text x="10" y="20" fill="#0A192F" font-size="11" font-weight="700">Enfidha Youth</text><text x="10" y="36" fill="#059669" font-size="10" font-family="JetBrains Mono, monospace">100 Volunteers</text></g><g transform="translate(196, 258)"><rect width="124" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" /><text x="10" y="20" fill="#0A192F" font-size="11" font-weight="700">Sousse Eco Club</text><text x="10" y="36" fill="#059669" font-size="10" font-family="JetBrains Mono, monospace">85 Volunteers</text></g><g transform="translate(336, 258)"><rect width="124" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" /><text x="10" y="20" fill="#0A192F" font-size="11" font-weight="700">Tunis NGO</text><text x="10" y="36" fill="#059669" font-size="10" font-family="JetBrains Mono, monospace">240 Volunteers</text></g><g transform="translate(56, 318)"><rect width="124" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" /><text x="10" y="20" fill="#0A192F" font-size="11" font-weight="700">Zaghouan Team</text><text x="10" y="36" fill="#059669" font-size="10" font-family="JetBrains Mono, monospace">60 Volunteers</text></g><g transform="translate(196, 318)"><rect width="124" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" /><text x="10" y="20" fill="#0A192F" font-size="11" font-weight="700">Bizerte School</text><text x="10" y="36" fill="#059669" font-size="10" font-family="JetBrains Mono, monospace">120 Volunteers</text></g><g transform="translate(336, 318)"><rect width="124" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" /><text x="10" y="20" fill="#0A192F" font-size="11" font-weight="700">+995 Sites</text><text x="10" y="36" fill="#059669" font-size="10" font-family="JetBrains Mono, monospace">Federated Sync</text></g>
+  </g>
+  <g id="vol-qr-join" data-adinci-element="vol-qr-join" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="36" y="398" width="440" height="112" rx="14" fill="#EFF6FF" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="58" y="426" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">PUBLIC SHARE PAGE · DIRECT LINK &amp; QR CARD</text>
+    <text x="58" y="452" fill="#0A192F" font-size="14" font-weight="700">Scan QR → Live Remaining Slots, Team Picker &amp; Check-In</text>
+    <text x="58" y="478" fill="#475569" font-size="12">Approved public details only · Participant contact info never exposed</text>
+  </g>
+  <g id="vol-mission-tree" data-adinci-element="vol-mission-tree" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="500" y="72" width="424" height="146" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+    <text x="520" y="98" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">MISSION CONTROL · ADVANCED MODE</text>
+    <text x="520" y="122" fill="#0A192F" font-size="14.5" font-weight="700">Team Leaders · Shifts · Waitlist · Multi-Site</text>
+    <g transform="translate(520, 140)"><g transform="translate(0, 0)"><rect width="90" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" /><text x="45" y="24" text-anchor="middle" fill="#0A192F" font-size="11" font-weight="700">Planting</text><text x="45" y="42" text-anchor="middle" fill="#0066FF" font-size="10" font-family="JetBrains Mono, monospace">Leader ✓</text></g><g transform="translate(98, 0)"><rect width="90" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" /><text x="45" y="24" text-anchor="middle" fill="#0A192F" font-size="11" font-weight="700">Irrigation</text><text x="45" y="42" text-anchor="middle" fill="#0066FF" font-size="10" font-family="JetBrains Mono, monospace">Leader ✓</text></g><g transform="translate(196, 0)"><rect width="90" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" /><text x="45" y="24" text-anchor="middle" fill="#0A192F" font-size="11" font-weight="700">Transport</text><text x="45" y="42" text-anchor="middle" fill="#0066FF" font-size="10" font-family="JetBrains Mono, monospace">Leader ✓</text></g><g transform="translate(294, 0)"><rect width="90" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" /><text x="45" y="24" text-anchor="middle" fill="#0A192F" font-size="11" font-weight="700">First Aid</text><text x="45" y="42" text-anchor="middle" fill="#0066FF" font-size="10" font-family="JetBrains Mono, monospace">Leader ✓</text></g></g>
+  </g>
+  <g id="vol-resource-bars" data-adinci-element="vol-resource-bars" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="500" y="236" width="424" height="128" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+    <text x="520" y="262" fill="#0284C7" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">IN-KIND RESOURCES: PLEDGED VS. DELIVERED</text>
+    <text x="520" y="282" fill="#334155" font-size="11.5">Saplings (1,000)</text><rect x="652" y="272" width="248" height="10" rx="5" fill="#E2E8F0" /><rect x="652" y="272" width="248" height="10" rx="5" fill="#93C5FD" /><rect x="652" y="272" width="233" height="10" rx="5" fill="#0066FF" />
+    <text x="520" y="312" fill="#334155" font-size="11.5">Water &amp; Tools</text><rect x="652" y="302" width="248" height="10" rx="5" fill="#E2E8F0" /><rect x="652" y="302" width="223" height="10" rx="5" fill="#93C5FD" /><rect x="652" y="302" width="203" height="10" rx="5" fill="#0066FF" />
+    <text x="520" y="342" fill="#334155" font-size="11.5">Transport Vehicles</text><rect x="652" y="332" width="248" height="10" rx="5" fill="#E2E8F0" /><rect x="652" y="332" width="211" height="10" rx="5" fill="#93C5FD" /><rect x="652" y="332" width="193" height="10" rx="5" fill="#0066FF" />
+  </g>
+  <g id="vol-survival-check" data-adinci-element="vol-survival-check" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="500" y="382" width="206" height="128" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+    <text x="518" y="408" fill="#047857" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">3-MONTH FOLLOW-UP</text>
+    <text x="518" y="446" fill="#065F46" font-size="26" font-weight="800" font-family="JetBrains Mono, monospace">88%</text>
+    <text x="518" y="470" fill="#047857" font-size="11" font-weight="600">88,000 Alive</text>
+    <text x="518" y="492" fill="#065F46" font-size="10">Watering &amp; survival verified</text>
+  </g>
+  <g id="vol-passport-card" data-adinci-element="vol-passport-card" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="718" y="382" width="206" height="128" rx="14" fill="#FFFFFF" stroke="#0066FF" stroke-width="1.8" />
+    <text x="736" y="408" fill="#0066FF" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">VOLUNTEER PASSPORT</text>
+    <text x="736" y="434" fill="#0A192F" font-size="13.5" font-weight="700">Verified Hours Only</text>
+    <text x="736" y="458" fill="#475569" font-size="11">RSVP ≠ Attendance</text>
+    <text x="736" y="478" fill="#475569" font-size="11">QR Check-in Certified</text>
+    <text x="736" y="496" fill="#64748B" font-size="9.5">Optional public sharing</text>
+  </g>
+</svg>

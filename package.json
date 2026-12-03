@@ -1,0 +1,22 @@
+{
+  "name": "adinci-visual-library",
+  "version": "2.0.0",
+  "description": "Portable, zero-dependency interactive visual encyclopedia library for ADINCI Ambassador (Gemini Live function calling).",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "types": "./index.d.ts"
+    },
+    "./controller": {
+      "import": "./controller/adinci-visual-controller.js",
+      "types": "./controller/adinci-visual-controller.d.ts"
+    },
+    "./stage": "./components/adinci-visual-stage.js",
+    "./renderers": "./components/scene-renderers.js",
+    "./manifest.json": "./manifest.json"
+  },
+  "dependencies": {}
+}

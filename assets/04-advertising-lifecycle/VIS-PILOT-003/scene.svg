@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Ad Capture Zone vs. Visit Destination" data-asset-id="VIS-PILOT-003" data-template="pilot-visit-ad" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <rect x="36" y="68" width="888" height="364" rx="16" fill="#F8FAFC" stroke="#E2E8F0" />
+  <path d="M 80 350 Q 320 220 560 280 T 880 180" fill="none" stroke="#E2E8F0" stroke-width="18" />
+  <path d="M 140 120 Q 410 340 760 360" fill="none" stroke="#E2E8F0" stroke-width="12" />
+  <g id="visit-nav-path" data-adinci-element="visit-nav-path" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <path d="M 224 256 C 340 170, 480 165, 626 242" fill="none" stroke="#0066FF" stroke-width="2.5" class="" />
+    <rect x="368" y="156" width="180" height="34" rx="8" fill="#0A192F" />
+    <text x="458" y="177" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600" data-i18n-key="visit.route">Direction Navigation Route</text>
+  </g>
+  <g id="visit-capture-zone" data-adinci-element="visit-capture-zone" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="84" y="188" width="176" height="136" rx="12" fill="#EFF6FF" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="172" y="216" text-anchor="middle" fill="#0066FF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">STEP 1 · CAPTURE ZONE</text>
+    <text x="172" y="242" text-anchor="middle" fill="#0A192F" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="visit.capture">Capture Area (e.g. Aziza Zone)</text>
+    <text x="172" y="268" text-anchor="middle" fill="#475569" font-size="11.5">User discovers Visit Ad here</text>
+    <rect x="112" y="284" width="120" height="24" rx="6" fill="#0066FF" />
+    <text x="172" y="300" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Tap Direction →</text>
+  </g>
+  <g id="visit-dest-zone" data-adinci-element="visit-dest-zone" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="616" y="162" width="260" height="198" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2.4" />
+    <text x="746" y="190" text-anchor="middle" fill="#059669" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">STEP 2 · SEPARATE DESTINATION</text>
+    <text x="746" y="214" text-anchor="middle" fill="#0A192F" font-size="15" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="visit.destination">Visit Destination (Spring Coffee)</text>
+    <g id="visit-dwell-ring" data-adinci-element="visit-dwell-ring" class="adinci-el" style="opacity:0.8;cursor:pointer">
+      <circle cx="746" cy="284" r="38" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="7" />
+      <circle cx="746" cy="284" r="38" fill="none" stroke="#0066FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="219.66" transform="rotate(-90 746 284)" />
+      <text x="746" y="280" text-anchor="middle" fill="#0A192F" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">60s</text>
+      <text x="746" y="298" text-anchor="middle" fill="#475569" font-size="10">Dwell Target</text>
+    </g>
+  </g>
+  <g id="visit-server-gate" data-adinci-element="visit-server-gate" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="36" y="452" width="528" height="62" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="56" y="476" fill="#0A192F" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ONLINE SERVER VERIFICATION GATE</text>
+    <text x="56" y="498" fill="#475569" font-size="12">Checks campaign validity, event sequence, GPS dwell integrity &amp; deduplication.</text>
+  </g>
+  <g id="visit-reward-status" data-adinci-element="visit-reward-status" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="582" y="452" width="342" height="62" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="602" y="476" fill="#0A192F" font-size="12" font-weight="700">Status: Tracking Visit Journey</text>
+    <text x="602" y="498" fill="#475569" font-size="11.5">Note: Verified visit ≠ automatic proof of purchase</text>
+  </g>
+  <text x="36" y="42" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="visit.title">Ad Capture Zone vs. Visit Destination</text>
+  <text x="924" y="42" text-anchor="end" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace">V15 Item 15 · Illustrative / Hypothetical Example</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Merchant Coin Redemption &amp; Customer Retention" data-asset-id="VIS-PILOT-006" data-template="pilot-merchant-redemption" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <text x="36" y="40" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="redeem.title">Merchant Coin Redemption &amp; Customer Retention</text>
+  <text x="924" y="40" text-anchor="end" fill="#0066FF" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">RETENTION LOOP ≠ DISCOUNT QR ACQUISITION</text>
+  <path d="M 244 198 L 314 198" fill="none" stroke="#0066FF" stroke-width="2.5" class="adinci-dash-flow" />
+  <path d="M 594 198 L 664 198" fill="none" stroke="#059669" stroke-width="2.5" class="adinci-dash-flow" />
+  <path d="M 790 326 C 790 420, 140 420, 140 316" fill="none" stroke="#94A3B8" stroke-width="2" class="" />
+  <g id="redeem-ads-stack" data-adinci-element="redeem-ads-stack" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="36" y="96" width="208" height="218" rx="14" fill="#F8FAFC" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="54" y="124" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">SAME-MERCHANT ADS</text>
+    <text x="54" y="148" fill="#0A192F" font-size="14.5" font-weight="700">Spring Coffee Campaigns</text>
+    <g transform="translate(54, 166)"><g transform="translate(0, 0)"><rect width="50" height="34" rx="6" fill="#EFF6FF" stroke="#0066FF" stroke-width="1.2" /><text x="25" y="21" text-anchor="middle" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AD 1</text></g><g transform="translate(58, 0)"><rect width="50" height="34" rx="6" fill="#EFF6FF" stroke="#0066FF" stroke-width="1.2" /><text x="25" y="21" text-anchor="middle" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AD 2</text></g><g transform="translate(116, 0)"><rect width="50" height="34" rx="6" fill="#EFF6FF" stroke="#0066FF" stroke-width="1.2" /><text x="25" y="21" text-anchor="middle" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AD 3</text></g><g transform="translate(0, 44)"><rect width="50" height="34" rx="6" fill="#EFF6FF" stroke="#0066FF" stroke-width="1.2" /><text x="25" y="21" text-anchor="middle" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AD 4</text></g><g transform="translate(58, 44)"><rect width="50" height="34" rx="6" fill="#EFF6FF" stroke="#0066FF" stroke-width="1.2" /><text x="25" y="21" text-anchor="middle" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AD 5</text></g><g transform="translate(116, 44)"><rect width="50" height="34" rx="6" fill="#EFF6FF" stroke="#0066FF" stroke-width="1.2" /><text x="25" y="21" text-anchor="middle" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AD 6</text></g></g>
+    <text x="54" y="290" fill="#475569" font-size="11.5" font-family="JetBrains Mono, monospace">6 ads × 1.67 TND</text>
+  </g>
+  <g id="redeem-merchant-bucket" data-adinci-element="redeem-merchant-bucket" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="314" y="96" width="280" height="148" rx="14" fill="#EFF6FF" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="334" y="124" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">ELIGIBLE SPRING COFFEE BUCKET</text>
+    <text x="334" y="164" fill="#0A192F" font-size="28" font-weight="800" font-family="JetBrains Mono, monospace">TND 10.02</text>
+    <text x="334" y="192" fill="#334155" font-size="12">Usable even after individual campaigns end</text>
+    <text x="334" y="214" fill="#0066FF" font-size="11" font-family="JetBrains Mono, monospace">Original earned balance · Zero 2nd reward</text>
+  </g>
+  <g id="redeem-other-bucket" data-adinci-element="redeem-other-bucket" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="314" y="258" width="280" height="72" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5" />
+    <text x="334" y="284" fill="#B91C1C" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">✕ OTHER ADVERTISER REWARDS ISOLATED</text>
+    <text x="334" y="308" fill="#7F1D1D" font-size="11.5">Rewards funded by other brands cannot be spent here</text>
+  </g>
+  <g id="redeem-staff-qr" data-adinci-element="redeem-staff-qr" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="664" y="96" width="260" height="148" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+    <text x="684" y="124" fill="#059669" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">BRANCH CHECKOUT (MY BRANCHES)</text>
+    <text x="684" y="148" fill="#0A192F" font-size="14.5" font-weight="700">Short-Lived Purchase QR</text>
+    <text x="684" y="172" fill="#475569" font-size="12">1. Cashier enters order amount</text>
+    <text x="684" y="192" fill="#475569" font-size="12">2. User scans &amp; confirms in app</text>
+    <text x="684" y="212" fill="#047857" font-size="11.5" font-weight="600">3. Dual official confirmation (no screenshot)</text>
+  </g>
+  <g id="redeem-server-debit" data-adinci-element="redeem-server-debit" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="664" y="258" width="260" height="72" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+    <text x="684" y="284" fill="#047857" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">SINGLE SERVER-VERIFIED DEBIT</text>
+    <text x="684" y="308" fill="#065F46" font-size="11.5">Zero double-spend · Confirmed purchase logged</text>
+  </g>
+  <g id="redeem-reinvest-loop" data-adinci-element="redeem-reinvest-loop" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="36" y="444" width="888" height="68" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="58" y="472" fill="#0A192F" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Optional Post-Settlement Reinvestment: Merchant reassigns owed redemption balance to new ads</text>
+    <text x="58" y="495" fill="#475569" font-size="11.5" font-family="JetBrains Mono, monospace">Accounting Guard: Never counted as a new deposit or second reward</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Local Commerce &amp; Live Personal Shopping" data-asset-id="VIS-PILOT-007" data-template="pilot-commerce-shopping" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <text x="36" y="40" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="comm.title">Local Commerce &amp; Live Personal Shopping</text>
+  <text x="924" y="40" text-anchor="end" fill="#0066FF" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">MODE: PERSONAL SHOPPER</text>
+  <path d="M 294 146 L 348 146 M 610 146 L 664 146" fill="none" stroke="#0066FF" stroke-width="2.5" class="adinci-dash-flow" />
+  <g id="comm-stop-aziza" data-adinci-element="comm-stop-aziza" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="36" y="82" width="258" height="126" rx="12" fill="#EFF6FF" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="54" y="108" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">STOP 1 · ENTERPRISE STORE</text>
+    <text x="54" y="132" fill="#0A192F" font-size="15" font-weight="700" data-i18n-key="comm.store_a">Enterprise Branch (Aziza)</text>
+    <text x="54" y="156" fill="#475569" font-size="12">Central catalog · Branch price/stock</text>
+    <text x="54" y="178" fill="#0284C7" font-size="11" font-family="JetBrains Mono, monospace">Barcode Scan Verified Items</text>
+  </g>
+  <g id="comm-stop-felfoul" data-adinci-element="comm-stop-felfoul" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="348" y="82" width="262" height="126" rx="12" fill="#F8FAFC" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="366" y="108" fill="#0284C7" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">STOP 2 · ZONE STORE</text>
+    <text x="366" y="132" fill="#0A192F" font-size="15" font-weight="700" data-i18n-key="comm.store_b">Zone Store (Felfoul)</text>
+    <text x="366" y="156" fill="#475569" font-size="12">Prepared hot meal pickup sequence</text>
+    <text x="366" y="178" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace">Linked to store confirmation</text>
+  </g>
+  <g id="comm-stop-custom" data-adinci-element="comm-stop-custom" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="664" y="82" width="260" height="126" rx="12" fill="#F8FAFC" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="682" y="108" fill="#64748B" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">STOP 3 · CUSTOM LIST</text>
+    <text x="682" y="132" fill="#0A192F" font-size="15" font-weight="700" data-i18n-key="comm.store_c">Custom List (Unregistered Shop)</text>
+    <text x="682" y="156" fill="#475569" font-size="12">Manual item list &amp; spend cap</text>
+    <text x="682" y="178" fill="#64748B" font-size="11" font-family="JetBrains Mono, monospace">No leased zone required</text>
+  </g>
+  <g id="comm-checklist" data-adinci-element="comm-checklist" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="36" y="234" width="300" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="54" y="262" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">LIVE SHOPPING CHECKLIST</text>
+    <text x="54" y="290" fill="#047857" font-size="12.5" font-weight="600">✓ Olive Oil 1L — Barcode Scanned</text>
+    <text x="54" y="316" fill="#047857" font-size="12.5" font-weight="600">✓ Whole Wheat Bread ×3 — In Cart</text>
+    <text x="54" y="342" fill="#0066FF" font-size="12.5" font-weight="600">✓ Substitute Brand B — Approved</text>
+    <text x="54" y="376" fill="#64748B" font-size="11" font-family="JetBrains Mono, monospace">Real-time sync with customer app</text>
+  </g>
+  <g id="comm-substitute-gate" data-adinci-element="comm-substitute-gate" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="356" y="234" width="274" height="170" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+    <text x="374" y="262" fill="#047857" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">SUBSTITUTE APPROVAL GATE</text>
+    <text x="374" y="288" fill="#0A192F" font-size="14" font-weight="700">Customer Approved Photo + Price</text>
+    <text x="374" y="316" fill="#475569" font-size="12">Worker sends photo &amp; unit price.</text>
+    <text x="374" y="336" fill="#475569" font-size="12">Zero silent substitutions or hidden costs.</text>
+    <text x="374" y="376" fill="#64748B" font-size="11" font-family="JetBrains Mono, monospace">Receipt attached for transparency</text>
+  </g>
+  <g id="comm-capacity-meter" data-adinci-element="comm-capacity-meter" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="650" y="234" width="274" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+    <text x="668" y="262" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">SHOPPER FINANCIAL CAPACITY</text>
+    <text x="668" y="288" fill="#0A192F" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">Order: TND 45 / Cap: TND 50</text>
+    <rect x="668" y="306" width="236" height="14" rx="7" fill="#E2E8F0" />
+    <rect x="668" y="306" width="212" height="14" rx="7" fill="#0066FF" />
+    <text x="668" y="344" fill="#047857" font-size="11.5" font-weight="700">✓ Eligible Voluntary Advance Match</text>
+    <text x="668" y="376" fill="#64748B" font-size="10.5">Trusted COD Limit (e.g. TND 300) ≠ ADINCI loan</text>
+  </g>
+  <g id="comm-delivery-track" data-adinci-element="comm-delivery-track" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="36" y="432" width="888" height="78" rx="12" fill="#0A192F" stroke="#0066FF" stroke-width="1.8" />
+    <text x="58" y="462" fill="#38BDF8" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">CONSENTED DELIVERY TRACKING · TASK-SCOPED PRIVACY</text>
+    <text x="58" y="488" fill="#FFFFFF" font-size="13" font-weight="600">Live location stops at drop-off · Services V1 direct payment (0% fee) · Commerce fees await founder sign-off</text>
+  </g>
+</svg>

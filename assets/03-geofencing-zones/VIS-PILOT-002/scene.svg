@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Animated Geofencing Technology" data-asset-id="VIS-PILOT-002" data-template="pilot-geofencing" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#F8FAFC" />
+  <g stroke="#E2E8F0" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M 40 430 L 920 140" />
+    <path d="M 40 240 L 920 420" />
+    <path d="M 220 60 L 420 510" />
+    <path d="M 560 50 L 760 510" />
+  </g>
+  <g stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="10 10" fill="none" opacity="0.85">
+    <path d="M 40 430 L 920 140" />
+    <path d="M 40 240 L 920 420" />
+  </g>
+  <g opacity="0.92">
+    <polygon points="150,150 220,126 260,164 190,188" fill="#E2E8F0" stroke="#CBD5E1" />
+    <polygon points="150,150 190,188 190,210 150,172" fill="#CBD5E1" />
+    <polygon points="500,360 584,332 626,374 542,402" fill="#E2E8F0" stroke="#CBD5E1" />
+    <polygon points="500,360 542,402 542,424 500,382" fill="#CBD5E1" />
+  </g>
+  <g id="geo-macro-zone" data-adinci-element="geo-macro-zone" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <circle cx="658" cy="228" r="110" fill="#00A3FF" fill-opacity="0.1" stroke="#00A3FF" stroke-width="2.2" stroke-dasharray="8 5" />
+    <circle cx="658" cy="228" r="76" fill="none" stroke="#0284C7" stroke-width="1" opacity="0.35" />
+    <text x="658" y="138" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="geo.macro">Macro-Zone (Broader Circle)</text>
+    <text x="658" y="154" text-anchor="middle" fill="#475569" font-size="10.5" font-family="JetBrains Mono, monospace">~350m (hypothetical)</text>
+  </g>
+  <g id="geo-micro-zone" data-adinci-element="geo-micro-zone" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="324" y="194" width="156" height="130" rx="10" fill="#0066FF" fill-opacity="0.1" stroke="#00A3FF" stroke-width="2.2" />
+    <g>
+      <polygon points="374,232 434,218 456,246 396,260" fill="#0A192F" />
+      <polygon points="374,232 396,260 396,282 374,254" fill="#1E3A5F" />
+      <rect x="366" y="170" width="96" height="24" rx="5" fill="#0066FF" />
+      <text x="414" y="186" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">3D BILLBOARD</text>
+    </g>
+    <text x="402" y="344" text-anchor="middle" fill="#0066FF" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="geo.micro">Micro-Zone (Commercial Square)</text>
+  </g>
+  <g id="geo-charity-hex" data-adinci-element="geo-charity-hex" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <polygon points="780,350 832,378 832,434 780,462 728,434 728,378" fill="#059669" fill-opacity="0.12" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="780" y="404" text-anchor="middle" fill="#047857" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">100% CHARITY</text>
+    <text x="780" y="420" text-anchor="middle" fill="#065F46" font-size="10" font-family="JetBrains Mono, monospace">HEXAGON ZONE</text>
+  </g>
+  <g id="geo-civic-pin" data-adinci-element="geo-civic-pin" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <circle cx="634" cy="276" r="14" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" />
+    <text x="634" y="280" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">!</text>
+    <rect x="654" y="262" width="164" height="28" rx="6" fill="#FFFFFF" stroke="#FCA5A5" />
+    <text x="664" y="280" fill="#991B1B" font-size="10.5" font-weight="600" data-i18n-key="geo.civic">Civic Safety Pin (Independent)</text>
+  </g>
+  <path id="geo-trajectory" d="M 118 404 L 416 254" fill="none" stroke="#0066FF" stroke-width="3" class="adinci-dash-flow" />
+  <g id="geo-user-marker" data-adinci-element="geo-user-marker" class="adinci-el" transform="translate(118, 404)" style="opacity:0.8;cursor:pointer">
+    <circle cx="0" cy="0" r="24" fill="#0066FF" fill-opacity="0.18" class="adinci-radar-ring" />
+    <circle cx="0" cy="0" r="12" fill="#0066FF" stroke="#FFFFFF" stroke-width="3" />
+    <rect x="-64" y="18" width="128" height="22" rx="6" fill="#0A192F" />
+    <text x="0" y="33" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600" data-i18n-key="geo.user">Mobile User (Consented GPS)</text>
+  </g>
+  <g id="geo-ad-popup" data-adinci-element="geo-ad-popup" class="adinci-el" style="opacity:0.25;cursor:pointer">
+    <rect x="44" y="78" width="244" height="112" rx="12" fill="#FFFFFF" stroke="#0066FF" stroke-width="1.8" />
+    <text x="62" y="102" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">AWAITING ENTRY</text>
+    <text x="62" y="124" fill="#0A192F" font-size="14" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="geo.ad_card">Qualifying Campaign Discovered</text>
+    <text x="62" y="146" fill="#475569" font-size="11.5">Requires qualifying ad completion</text>
+    <rect x="62" y="158" width="208" height="18" rx="4" fill="#FEF3C7" />
+    <text x="70" y="171" fill="#92400E" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">NO AUTOMATIC REWARD ON ENTRY</text>
+  </g>
+  <g id="geo-reward-badge" data-adinci-element="geo-reward-badge" class="adinci-el" style="opacity:0.22;cursor:pointer">
+    <rect x="44" y="468" width="560" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="64" y="496" fill="#475569" font-size="12.5" font-weight="700">Entry alone does not issue reward — qualifying action required</text>
+  </g>
+  <text x="44" y="42" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="geo.title">Animated Geofencing Technology</text>
+  <text x="916" y="42" text-anchor="end" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace">Mapbox Standard 3D Concept · Illustrative / Hypothetical Example</text>
+</svg>

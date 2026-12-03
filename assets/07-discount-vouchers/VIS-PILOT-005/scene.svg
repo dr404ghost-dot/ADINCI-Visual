@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Discount QR Code &amp; Transferable Voucher Gifting" data-asset-id="VIS-PILOT-005" data-template="pilot-discount-qr" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <text x="36" y="40" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="qr.title">Discount QR Code &amp; Transferable Voucher Gifting</text>
+  <text x="924" y="40" text-anchor="end" fill="#0066FF" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" data-i18n-key="qr.rule">One User · One Campaign · One Voucher</text>
+  <path d="M 272 204 L 344 204" fill="none" stroke="#0066FF" stroke-width="2.5" class="adinci-dash-flow" />
+  <path d="M 604 204 L 680 204" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="8 6" />
+  <g id="qr-sender-card" data-adinci-element="qr-sender-card" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <rect x="36" y="96" width="236" height="236" rx="14" fill="#F8FAFC" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="56" y="124" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">ORIGINAL VIEWER</text>
+    <text x="56" y="148" fill="#0A192F" font-size="14.5" font-weight="700">Perfume Ad Completed</text>
+    <text x="56" y="168" fill="#475569" font-size="11.5">Keeps original viewing reward</text>
+    <g id="qr-old-token" data-adinci-element="qr-old-token" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+      <rect x="56" y="186" width="196" height="124" rx="10" fill="#FFFFFF" stroke="#00A3FF" stroke-width="2.2" />
+      <g transform="translate(74, 202)" fill="#0A192F">
+        <rect x="0" y="0" width="20" height="20" rx="2" /><rect x="28" y="0" width="12" height="12" rx="1" /><rect x="46" y="0" width="20" height="20" rx="2" />
+        <rect x="0" y="28" width="12" height="12" rx="1" /><rect x="20" y="24" width="20" height="20" rx="2" /><rect x="46" y="28" width="20" height="12" rx="1" />
+        <rect x="0" y="46" width="20" height="20" rx="2" /><rect x="30" y="48" width="16" height="18" rx="1" /><rect x="52" y="48" width="14" height="18" rx="1" />
+      </g>
+      
+      <text x="156" y="226" fill="#0A192F" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">ACTIVE QR</text>
+      <text x="156" y="246" fill="#64748B" font-size="9.5" font-family="JetBrains Mono, monospace">ADN-ORIG-4081</text>
+      <text x="156" y="268" fill="#64748B" font-size="9.5">Exp: 2027-02-15</text>
+    </g>
+  </g>
+  <g id="qr-eligibility-gate" data-adinci-element="qr-eligibility-gate" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="344" y="96" width="260" height="236" rx="14" fill="#EFF6FF" stroke="#0066FF" stroke-width="2" />
+    <text x="364" y="124" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">ATOMIC SERVER CHECK</text>
+    <text x="364" y="148" fill="#0A192F" font-size="14.5" font-weight="700">Gift Voucher Validation</text>
+    <text x="364" y="178" fill="#334155" font-size="12">1. Allow Transfer: Enabled</text>
+    <text x="364" y="200" fill="#334155" font-size="12">2. Recipient History: eligible</text>
+    <text x="364" y="222" fill="#334155" font-size="12">3. Atomic Lock: Zero double-spend</text>
+    <rect x="364" y="246" width="220" height="64" rx="8" fill="#FFFFFF" stroke="#93C5FD" />
+    <text x="376" y="268" fill="#047857" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">✓ TRANSFER APPROVED</text>
+    <text x="376" y="290" fill="#475569" font-size="10.5">QR rotated · Original expiry kept</text>
+  </g>
+  <g id="qr-recipient-card" data-adinci-element="qr-recipient-card" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="680" y="96" width="244" height="236" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+    <text x="700" y="124" fill="#059669" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">GIFT RECIPIENT</text>
+    <text x="700" y="148" fill="#0A192F" font-size="14.5" font-weight="700">Recipient Receives Voucher</text>
+    <text x="700" y="168" fill="#475569" font-size="11.5">0 extra cash reward · Direction included</text>
+    <g id="qr-new-token" data-adinci-element="qr-new-token" class="adinci-el" style="opacity:0.35;cursor:pointer">
+      <rect x="700" y="186" width="204" height="124" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+      <g transform="translate(718, 202)" fill="#CBD5E1">
+        <rect x="0" y="0" width="18" height="18" rx="2" /><rect x="24" y="4" width="16" height="14" rx="1" /><rect x="46" y="0" width="18" height="18" rx="2" />
+        <rect x="4" y="24" width="16" height="16" rx="1" /><rect x="28" y="26" width="14" height="14" rx="2" /><rect x="48" y="24" width="16" height="16" rx="1" />
+        <rect x="0" y="46" width="18" height="18" rx="2" /><rect x="24" y="46" width="16" height="18" rx="1" /><rect x="46" y="46" width="18" height="18" rx="2" />
+      </g>
+      <text x="798" y="226" fill="#64748B" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">NOT ISSUED</text>
+      <text x="798" y="246" fill="#0A192F" font-size="9.5" font-family="JetBrains Mono, monospace">ADN-ROT-01-9482</text>
+      <text x="798" y="268" fill="#64748B" font-size="9.5">Exp: 2027-02-15</text>
+    </g>
+  </g>
+  <g id="qr-checker-node" data-adinci-element="qr-checker-node" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="36" y="376" width="888" height="132" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+    <text x="60" y="408" fill="#0066FF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">MY BRANCHES · AUTHORIZED IN-STORE CHECKER</text>
+    <text x="60" y="434" fill="#0A192F" font-size="15" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Ready for In-Store Checker Verification (Illustrative Non-Working QR)</text>
+    <text x="60" y="462" fill="#475569" font-size="12">Atomic transfer completed: old QR permanently invalidated, new recipient QR issued with unchanged expiry.</text>
+    <text x="60" y="488" fill="#64748B" font-size="11" font-family="JetBrains Mono, monospace">Privacy: Generic denial never exposes recipient history</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "locale": "tr",
+  "name": "Turkish",
+  "nativeName": "Türkçe",
+  "dir": "ltr",
+  "numberLocale": "tr-TR",
+  "dictionary": {
+    "brand.title": "ADINCI — Ad In Circle",
+    "badge.hypothetical": "Örnek / Varsayımsal Veri",
+    "eco.title": "Bütünleşik ADINCI Ekosistemi",
+    "geo.title": "Animasyonlu Coğrafi Sınır (Geofencing)",
+    "visit.title": "Reklam Yakalama Alanı ve Ziyaret Hedefi",
+    "fin.title": "Etkileşimli Reklam Finansal Akışları",
+    "qr.title": "İndirim QR Kodu ve Kupon Hediye Etme",
+    "redeem.title": "İşletmede Coin Kullanımı ve Sadakat",
+    "comm.title": "Yerel Ticaret ve Canlı Kişisel Alışveriş",
+    "help.title": "Community Helper ve Yakın Destek",
+    "vol.title": "Küresel Gönüllülük ve Topluluk Girişimleri",
+    "char.title": "Hayır Bölgeleri ve %100 Hayır Reklam Geliri"
+  }
+}

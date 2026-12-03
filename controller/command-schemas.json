@@ -1,0 +1,993 @@
+{
+  "schemaVersion": "2.0.0",
+  "commands": [
+    {
+      "name": "search_visual",
+      "summary": "Ranks approved public ADINCI visuals matching a spoken investor question, feature name, keyword, or sector without calling an LLM.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Search query parameters over the approved public visual manifest.",
+        "properties": {
+          "query": {
+            "type": "STRING",
+            "description": "Natural language question, feature term, or asset ID (e.g. \"geofencing\", \"Spring Coffee visit ad\", \"charity zone 100%\")."
+          },
+          "sector": {
+            "type": "STRING",
+            "description": "Optional sector filter substring (e.g. \"Charity Zones\", \"Commerce\")."
+          },
+          "ecosystem": {
+            "type": "STRING",
+            "description": "Optional ecosystem filter.",
+            "enum": [
+              "geospatial-advertising",
+              "financial-loyalty",
+              "navigation-commerce-services",
+              "community-civic-governance"
+            ]
+          },
+          "limit": {
+            "type": "INTEGER",
+            "description": "Maximum number of ranked matches to return (1-10, default 5).",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains query, totalMatches, and matches[] with assetId, title, sector, score, matchedTerms, voiceGuidance, stageCount, controllableElementIds, parameterKeys."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "query": "How does destination Visit Ad work with offline sync?",
+        "limit": 3
+      }
+    },
+    {
+      "name": "show_visual",
+      "summary": "Displays an approved public visual on the Ambassador stage immediately from the local library with optional starting stage and language.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target approved asset identifier and optional initial stage/locale.",
+        "properties": {
+          "assetId": {
+            "type": "STRING",
+            "description": "Approved visual asset ID from manifest.json (e.g. \"VIS-PILOT-002\")."
+          },
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Optional initial 0-based animation stage index.",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "language": {
+            "type": "STRING",
+            "description": "Optional ISO locale code to apply immediately.",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains assetId, title, sourceDocumentSection, voiceGuidance, stages, controllableElementIds, parameters, containsHypotheticalData."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "assetId": "VIS-PILOT-002",
+        "stageIndex": 0,
+        "language": "en"
+      }
+    },
+    {
+      "name": "highlight_element",
+      "summary": "Spotlights a specific controllable SVG element ID on the currently displayed visual, or clears the spotlight when elementId is null.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Controllable element ID to highlight on the active visual.",
+        "properties": {
+          "elementId": {
+            "type": "STRING",
+            "description": "Exact controllable SVG element ID from the active asset (e.g. \"geo-micro-zone\"), or null / empty string to clear highlight.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains activeAssetId, highlightedElementId, and elementLabel (or null when cleared)."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "elementId": "geo-micro-zone"
+      }
+    },
+    {
+      "name": "animate_step",
+      "summary": "Jumps directly to a numbered animation stage (0-indexed) on the active visual and focuses that stage’s primary SVG elements.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Zero-based animation stage index.",
+        "properties": {
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Zero-based stage index within the active asset stages array.",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "stageIndex"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains stageIndex, totalStages, stageId, label, description, focusElementIds, and durationMs."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "stageIndex": 2
+      }
+    },
+    {
+      "name": "play_animation",
+      "summary": "Starts deterministic stage-by-stage animation playback on the active visual using its embedded stage durations.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Optional playback loop and speed multiplier controls.",
+        "properties": {
+          "loop": {
+            "type": "BOOLEAN",
+            "description": "If true, loops back to stage 0 after the final stage. Defaults to false."
+          },
+          "speedMultiplier": {
+            "type": "NUMBER",
+            "description": "Playback speed factor between 0.25 and 4.0 (default 1.0).",
+            "minimum": 0.25,
+            "maximum": 4
+          }
+        },
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains isPlaying, currentStage, totalStages, loop, and speedMultiplier."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "loop": false,
+        "speedMultiplier": 1
+      }
+    },
+    {
+      "name": "pause_animation",
+      "summary": "Pauses active stage playback cleanly while keeping the current visual, stage, spotlight, and parameter values intact.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "No required parameters.",
+        "properties": {},
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains isPlaying (false) and currentStage."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {}
+    },
+    {
+      "name": "update_values",
+      "summary": "Updates one or more interactive parameters on the active visual (strictly validated against each parameter’s schema, range, and options).",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Key-value map of parameter overrides matching the active asset parameter schema.",
+        "properties": {
+          "values": {
+            "type": "OBJECT",
+            "description": "Object mapping parameter keys to numbers, booleans, or allowed select option strings (e.g. {\"dwellSeconds\": 120, \"offlineMode\": true}).",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains appliedValues, rejectedKeys (with reasons), and full active parameterValues."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "values": {
+          "dwellSeconds": 120,
+          "offlineMode": true
+        }
+      }
+    },
+    {
+      "name": "change_language",
+      "summary": "Switches the visual stage and translation dictionary across all 14 supported languages with automatic RTL handling for Arabic.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target supported ISO language code.",
+        "properties": {
+          "language": {
+            "type": "STRING",
+            "description": "One of the 14 supported ADINCI locales (e.g. \"ar\" for Arabic RTL, \"fr\" for French, \"en\" for English).",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains language, dir (\"ltr\" or \"rtl\"), nativeName, and localized activeTitle."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {
+        "language": "ar"
+      }
+    },
+    {
+      "name": "reset_visual",
+      "summary": "Restores the active visual to Stage 0, clears any element spotlight, stops playback, and resets interactive parameters to schema defaults.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "No required parameters.",
+        "properties": {},
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains activeAssetId, resetStage (0), and restored parameterValues."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {}
+    },
+    {
+      "name": "clear_visual",
+      "summary": "Clears the active visual from the Ambassador stage, stops playback timers, and returns the stage to an idle presentation canvas.",
+      "aiCallsRequired": 0,
+      "nonBlockingForLive": true,
+      "parameters": {
+        "type": "OBJECT",
+        "description": "No required parameters.",
+        "properties": {},
+        "required": []
+      },
+      "responseSchema": {
+        "type": "OBJECT",
+        "required": [
+          "ok",
+          "command",
+          "code",
+          "message",
+          "timestamp",
+          "data",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "BOOLEAN",
+            "description": "True when command succeeded and state/data is valid."
+          },
+          "command": {
+            "type": "STRING",
+            "description": "Executed command name from the 10-command Ambassador contract."
+          },
+          "code": {
+            "type": "STRING",
+            "description": "Machine-readable status code (OK, VALIDATION_ERROR, ASSET_NOT_FOUND, ASSET_RESTRICTED, NO_ACTIVE_VISUAL, ELEMENT_NOT_FOUND, INVALID_STAGE, UNSUPPORTED_LOCALE)."
+          },
+          "message": {
+            "type": "STRING",
+            "description": "Human-readable execution summary suitable for model tool feedback."
+          },
+          "timestamp": {
+            "type": "STRING",
+            "description": "ISO-8601 execution timestamp."
+          },
+          "data": {
+            "type": "OBJECT",
+            "description": "Contains previousAssetId and cleared (true)."
+          },
+          "state": {
+            "type": "OBJECT",
+            "description": "Current visual controller snapshot (activeAssetId, highlightedElementId, currentStage, totalStages, isPlaying, language, dir, parameterValues)."
+          }
+        }
+      },
+      "exampleCall": {}
+    }
+  ],
+  "geminiLiveTools": [
+    {
+      "name": "search_visual",
+      "description": "Ranks approved public ADINCI visuals matching a spoken investor question, feature name, keyword, or sector without calling an LLM.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Search query parameters over the approved public visual manifest.",
+        "properties": {
+          "query": {
+            "type": "STRING",
+            "description": "Natural language question, feature term, or asset ID (e.g. \"geofencing\", \"Spring Coffee visit ad\", \"charity zone 100%\")."
+          },
+          "sector": {
+            "type": "STRING",
+            "description": "Optional sector filter substring (e.g. \"Charity Zones\", \"Commerce\")."
+          },
+          "ecosystem": {
+            "type": "STRING",
+            "description": "Optional ecosystem filter.",
+            "enum": [
+              "geospatial-advertising",
+              "financial-loyalty",
+              "navigation-commerce-services",
+              "community-civic-governance"
+            ]
+          },
+          "limit": {
+            "type": "INTEGER",
+            "description": "Maximum number of ranked matches to return (1-10, default 5)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "show_visual",
+      "description": "Displays an approved public visual on the Ambassador stage immediately from the local library with optional starting stage and language.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target approved asset identifier and optional initial stage/locale.",
+        "properties": {
+          "assetId": {
+            "type": "STRING",
+            "description": "Approved visual asset ID from manifest.json (e.g. \"VIS-PILOT-002\")."
+          },
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Optional initial 0-based animation stage index."
+          },
+          "language": {
+            "type": "STRING",
+            "description": "Optional ISO locale code to apply immediately.",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "highlight_element",
+      "description": "Spotlights a specific controllable SVG element ID on the currently displayed visual, or clears the spotlight when elementId is null.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Controllable element ID to highlight on the active visual.",
+        "properties": {
+          "elementId": {
+            "type": "STRING",
+            "description": "Exact controllable SVG element ID from the active asset (e.g. \"geo-micro-zone\"), or null / empty string to clear highlight.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      }
+    },
+    {
+      "name": "animate_step",
+      "description": "Jumps directly to a numbered animation stage (0-indexed) on the active visual and focuses that stage’s primary SVG elements.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Zero-based animation stage index.",
+        "properties": {
+          "stageIndex": {
+            "type": "INTEGER",
+            "description": "Zero-based stage index within the active asset stages array."
+          }
+        },
+        "required": [
+          "stageIndex"
+        ]
+      }
+    },
+    {
+      "name": "play_animation",
+      "description": "Starts deterministic stage-by-stage animation playback on the active visual using its embedded stage durations.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Optional playback loop and speed multiplier controls.",
+        "properties": {
+          "loop": {
+            "type": "BOOLEAN",
+            "description": "If true, loops back to stage 0 after the final stage. Defaults to false."
+          },
+          "speedMultiplier": {
+            "type": "NUMBER",
+            "description": "Playback speed factor between 0.25 and 4.0 (default 1.0)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "pause_animation",
+      "description": "Pauses active stage playback cleanly while keeping the current visual, stage, spotlight, and parameter values intact.",
+      "behavior": "NON_BLOCKING"
+    },
+    {
+      "name": "update_values",
+      "description": "Updates one or more interactive parameters on the active visual (strictly validated against each parameter’s schema, range, and options).",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Key-value map of parameter overrides matching the active asset parameter schema.",
+        "properties": {
+          "values": {
+            "type": "OBJECT",
+            "description": "Object mapping parameter keys to numbers, booleans, or allowed select option strings (e.g. {\"dwellSeconds\": 120, \"offlineMode\": true}).",
+            "properties": {
+              "activeLayer": {
+                "type": "STRING",
+                "description": "Optional map layer focus (all, ads, commerce, community)."
+              },
+              "showStatusBadges": {
+                "type": "BOOLEAN",
+                "description": "Toggle vision/status badges."
+              },
+              "mapStyle": {
+                "type": "STRING",
+                "description": "Geofencing map style (standard3d, satellite)."
+              },
+              "zoneRadiusLabel": {
+                "type": "NUMBER",
+                "description": "Illustrative macro radius in meters (100-1000)."
+              },
+              "dwellSeconds": {
+                "type": "NUMBER",
+                "description": "Visit Ad dwell seconds (30-300)."
+              },
+              "offlineMode": {
+                "type": "BOOLEAN",
+                "description": "Simulate offline Visit Ad capture + pending server sync."
+              },
+              "recipientEligibility": {
+                "type": "STRING",
+                "description": "Voucher recipient history (eligible, already_held, previously_used, previously_gifted)."
+              },
+              "allowTransfer": {
+                "type": "BOOLEAN",
+                "description": "Whether campaign permits voucher transfer."
+              },
+              "completedAds": {
+                "type": "NUMBER",
+                "description": "Number of completed same-merchant ads (1-12)."
+              },
+              "tndPerAd": {
+                "type": "NUMBER",
+                "description": "Illustrative reward per ad in TND (0.5-5)."
+              },
+              "reinvestEnabled": {
+                "type": "BOOLEAN",
+                "description": "Enable optional post-settlement ad reinvestment."
+              },
+              "fulfillmentMode": {
+                "type": "STRING",
+                "description": "Commerce mode (personal_shopper, store_pickup, store_staff, trusted_courier)."
+              },
+              "orderTotalTnd": {
+                "type": "NUMBER",
+                "description": "Illustrative basket value in TND (15-350)."
+              },
+              "workerCapTnd": {
+                "type": "NUMBER",
+                "description": "Personal shopper advance capacity limit in TND (20-300)."
+              },
+              "substituteApproved": {
+                "type": "BOOLEAN",
+                "description": "Customer approval state for unavailable item substitute."
+              },
+              "detourMinutes": {
+                "type": "STRING",
+                "description": "Route detour tolerance in minutes (\"5\", \"10\", \"20\")."
+              },
+              "confirmedAidTnd": {
+                "type": "NUMBER",
+                "description": "Confirmed off-platform clinic support in TND (0-2000)."
+              },
+              "tierLevel": {
+                "type": "STRING",
+                "description": "Volunteering organization tier (simple, team, advanced)."
+              },
+              "localInitiatives": {
+                "type": "NUMBER",
+                "description": "Participating local volunteering sites (10-2000)."
+              },
+              "survivalRatePct": {
+                "type": "NUMBER",
+                "description": "Verified 3-month tree survival rate % (50-100)."
+              },
+              "charityBudgetTnd": {
+                "type": "NUMBER",
+                "description": "Illustrative Charity Zone campaign budget in TND (100-10000)."
+              },
+              "consumedPct": {
+                "type": "NUMBER",
+                "description": "Verified Charity Zone consumption % (10-100)."
+              },
+              "payoutPathApproved": {
+                "type": "BOOLEAN",
+                "description": "Lawful country charity payout path status."
+              }
+            }
+          }
+        },
+        "required": [
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "change_language",
+      "description": "Switches the visual stage and translation dictionary across all 14 supported languages with automatic RTL handling for Arabic.",
+      "behavior": "NON_BLOCKING",
+      "parameters": {
+        "type": "OBJECT",
+        "description": "Target supported ISO language code.",
+        "properties": {
+          "language": {
+            "type": "STRING",
+            "description": "One of the 14 supported ADINCI locales (e.g. \"ar\" for Arabic RTL, \"fr\" for French, \"en\" for English).",
+            "enum": [
+              "en",
+              "ar",
+              "fr",
+              "it",
+              "zh",
+              "ru",
+              "de",
+              "es",
+              "pt",
+              "ja",
+              "ko",
+              "tr",
+              "hi",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "language"
+        ]
+      }
+    },
+    {
+      "name": "reset_visual",
+      "description": "Restores the active visual to Stage 0, clears any element spotlight, stops playback, and resets interactive parameters to schema defaults.",
+      "behavior": "NON_BLOCKING"
+    },
+    {
+      "name": "clear_visual",
+      "description": "Clears the active visual from the Ambassador stage, stops playback timers, and returns the stage to an idle presentation canvas.",
+      "behavior": "NON_BLOCKING"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "locale": "ja",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "dir": "ltr",
+  "numberLocale": "ja-JP",
+  "dictionary": {
+    "brand.title": "ADINCI — 地理空間エコシステム",
+    "badge.hypothetical": "概念デモンストレーション（仮想データ）",
+    "eco.title": "ADINCI 統合エコシステム全体像",
+    "geo.title": "ジオフェンシング技術アニメーション",
+    "visit.title": "広告取得エリアと来店目的地",
+    "fin.title": "広告資金フローと会計分離モデル",
+    "qr.title": "割引QRコードとバウチャー贈与",
+    "redeem.title": "加盟店コイン利用と顧客ロイヤルティ",
+    "comm.title": "地域コマースとライブ買い物代行",
+    "help.title": "コミュニティヘルパーと近接支援",
+    "vol.title": "グローバルボランティアと地域活動",
+    "char.title": "チャリティゾーンと100%公益広告収益"
+  }
+}

@@ -1,0 +1,140 @@
+/* ADINCI Portable Visual Library — Standalone Styles v2.0.0 */
+:root {
+  --adinci-ink: #0A192F;
+  --adinci-accent: #0066FF;
+  --adinci-accent-soft: #EFF6FF;
+  --adinci-surface: #FFFFFF;
+  --adinci-canvas: #F8FAFC;
+  --adinci-border: #E2E8F0;
+  --adinci-muted: #64748B;
+}
+
+.adinci-stage-shell {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--adinci-surface);
+  border: 1px solid var(--adinci-border);
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--adinci-ink);
+  box-shadow: 0 1px 2px rgba(10, 25, 47, 0.04);
+}
+
+.adinci-stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--adinci-canvas);
+  border-bottom: 1px solid var(--adinci-border);
+  font-size: 12px;
+}
+
+.adinci-stage-id {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-weight: 700;
+  color: var(--adinci-accent);
+}
+
+.adinci-stage-title {
+  font-weight: 700;
+  color: var(--adinci-ink);
+}
+
+.adinci-stage-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--adinci-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adinci-stage-canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.adinci-stage-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+.adinci-stage-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--adinci-border);
+  background: #FFFFFF;
+  font-size: 12px;
+}
+
+.adinci-stage-empty {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--adinci-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.adinci-stage-empty-kicker {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--adinci-accent);
+  letter-spacing: 0.06em;
+}
+
+.adinci-stage-empty h3 {
+  margin: 8px 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--adinci-ink);
+}
+
+.adinci-stage-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--adinci-muted);
+  max-width: 440px;
+}
+
+.adinci-el {
+  transition: opacity 220ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adinci-el-highlighted {
+  filter: drop-shadow(0 0 8px rgba(0, 102, 255, 0.35));
+}
+
+@keyframes adinciDashFlow {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+
+.adinci-dash-flow {
+  stroke-dasharray: 8 6;
+  animation: adinciDashFlow 1.4s linear infinite;
+}
+
+@keyframes adinciRadarPulse {
+  0% { opacity: 0.55; }
+  50% { opacity: 0.16; }
+  100% { opacity: 0.55; }
+}
+
+.adinci-radar-ring {
+  animation: adinciRadarPulse 2.4s ease-in-out infinite;
+}

@@ -1,0 +1,118 @@
+{
+  "assetId": "VIS-PILOT-003",
+  "templateId": "pilot-visit-ad",
+  "stages": [
+    {
+      "index": 0,
+      "id": "visit-stage-capture",
+      "labelKey": "visit.capture",
+      "fallbackLabel": "Capture Ad in Zone A",
+      "descriptionKey": "visit.capture",
+      "fallbackDescription": "User discovers Spring Coffee Visit Ad while inside an eligible capture zone.",
+      "focusElementIds": [
+        "visit-capture-zone",
+        "visit-ad-card"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 1,
+      "id": "visit-stage-direction",
+      "labelKey": "visit.route",
+      "fallbackLabel": "Direction & Route Navigation",
+      "descriptionKey": "visit.route",
+      "fallbackDescription": "User taps Direction; route opens to the separate destination zone (offline download optional).",
+      "focusElementIds": [
+        "visit-nav-path",
+        "visit-capture-zone",
+        "visit-dest-zone"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 2,
+      "id": "visit-stage-dwell",
+      "labelKey": "visit.dwell",
+      "fallbackLabel": "Arrival & Verified Dwell Period",
+      "descriptionKey": "visit.dwell",
+      "fallbackDescription": "User enters Spring Coffee perimeter and stays for the required dwell window (1 min example).",
+      "focusElementIds": [
+        "visit-dest-zone",
+        "visit-dwell-ring"
+      ],
+      "durationMs": 3400
+    },
+    {
+      "index": 3,
+      "id": "visit-stage-verify",
+      "labelKey": "visit.confirmed",
+      "fallbackLabel": "Server Validation & Reward",
+      "descriptionKey": "visit.confirmed",
+      "fallbackDescription": "Server checks campaign validity, event sequence, GPS/dwell integrity, and deduplication.",
+      "focusElementIds": [
+        "visit-server-gate",
+        "visit-reward-status"
+      ],
+      "durationMs": 3000
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "visit-capture-zone",
+      "label": "Capture Area (Zone A)",
+      "category": "Zone"
+    },
+    {
+      "id": "visit-dest-zone",
+      "label": "Visit Destination (Spring Coffee)",
+      "category": "Destination"
+    },
+    {
+      "id": "visit-nav-path",
+      "label": "Direction Navigation Path",
+      "category": "Navigation"
+    },
+    {
+      "id": "visit-dwell-ring",
+      "label": "Dwell Verification Timer",
+      "category": "Verification"
+    },
+    {
+      "id": "visit-server-gate",
+      "label": "Server Fraud & Sync Gate",
+      "category": "Verification"
+    },
+    {
+      "id": "visit-reward-status",
+      "label": "Reward Eligibility Status",
+      "category": "Outcome"
+    }
+  ],
+  "controllableElementIds": [
+    "visit-capture-zone",
+    "visit-dest-zone",
+    "visit-nav-path",
+    "visit-dwell-ring",
+    "visit-server-gate",
+    "visit-reward-status"
+  ],
+  "parameters": [
+    {
+      "key": "dwellSeconds",
+      "label": "Required Dwell Duration",
+      "type": "number",
+      "value": 60,
+      "min": 30,
+      "max": 300,
+      "step": 30,
+      "unit": "sec (example)",
+      "hypothetical": true
+    },
+    {
+      "key": "offlineMode",
+      "label": "Simulate Offline Capture + Later Sync",
+      "type": "boolean",
+      "value": false
+    }
+  ]
+}

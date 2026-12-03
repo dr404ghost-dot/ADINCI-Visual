@@ -1,0 +1,128 @@
+{
+  "assetId": "VIS-PILOT-006",
+  "templateId": "pilot-merchant-redemption",
+  "stages": [
+    {
+      "index": 0,
+      "id": "redeem-stage-earn",
+      "labelKey": "redeem.ads",
+      "fallbackLabel": "Accumulate Same-Merchant Ad Rewards",
+      "descriptionKey": "redeem.ads",
+      "fallbackDescription": "User completes multiple eligible Spring Coffee ads across zones (e.g. 6 ads = TND 10 equivalent).",
+      "focusElementIds": [
+        "redeem-ads-stack",
+        "redeem-merchant-bucket"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 1,
+      "id": "redeem-stage-isolation",
+      "labelKey": "redeem.other",
+      "fallbackLabel": "Strict Advertiser Bucket Isolation",
+      "descriptionKey": "redeem.other",
+      "fallbackDescription": "Rewards funded by other advertisers remain isolated and cannot be redeemed at Spring Coffee.",
+      "focusElementIds": [
+        "redeem-merchant-bucket",
+        "redeem-other-bucket"
+      ],
+      "durationMs": 3000
+    },
+    {
+      "index": 2,
+      "id": "redeem-stage-checkout",
+      "labelKey": "redeem.pos",
+      "fallbackLabel": "Authorized Branch Purchase QR",
+      "descriptionKey": "redeem.pos",
+      "fallbackDescription": "Authorized staff generates short-lived Purchase QR; user scans & confirms; server debits once.",
+      "focusElementIds": [
+        "redeem-staff-qr",
+        "redeem-server-debit"
+      ],
+      "durationMs": 3200
+    },
+    {
+      "index": 3,
+      "id": "redeem-stage-reinvest",
+      "labelKey": "redeem.reinvest",
+      "fallbackLabel": "Optional Post-Settlement Reinvestment",
+      "descriptionKey": "redeem.reinvest",
+      "fallbackDescription": "Settled merchant balance may optionally fund future campaigns without double-counting deposits.",
+      "focusElementIds": [
+        "redeem-reinvest-loop",
+        "redeem-server-debit"
+      ],
+      "durationMs": 3200
+    }
+  ],
+  "controllableElements": [
+    {
+      "id": "redeem-ads-stack",
+      "label": "Completed Same-Merchant Ads",
+      "category": "Accumulation"
+    },
+    {
+      "id": "redeem-merchant-bucket",
+      "label": "Spring Coffee Eligible Bucket",
+      "category": "Ledger"
+    },
+    {
+      "id": "redeem-other-bucket",
+      "label": "Other Advertiser Isolated Bucket",
+      "category": "Boundary"
+    },
+    {
+      "id": "redeem-staff-qr",
+      "label": "Branch Staff Purchase QR",
+      "category": "Checkout"
+    },
+    {
+      "id": "redeem-server-debit",
+      "label": "Single Server-Verified Debit",
+      "category": "Settlement"
+    },
+    {
+      "id": "redeem-reinvest-loop",
+      "label": "Post-Settlement Ad Reinvestment",
+      "category": "Retention"
+    }
+  ],
+  "controllableElementIds": [
+    "redeem-ads-stack",
+    "redeem-merchant-bucket",
+    "redeem-other-bucket",
+    "redeem-staff-qr",
+    "redeem-server-debit",
+    "redeem-reinvest-loop"
+  ],
+  "parameters": [
+    {
+      "key": "completedAds",
+      "label": "Completed Merchant Ads",
+      "type": "number",
+      "value": 6,
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "unit": "ads (example)",
+      "hypothetical": true
+    },
+    {
+      "key": "tndPerAd",
+      "label": "Illustrative Reward / Ad",
+      "type": "number",
+      "value": 1.67,
+      "min": 0.5,
+      "max": 5,
+      "step": 0.25,
+      "unit": "TND eq.",
+      "hypothetical": true
+    },
+    {
+      "key": "reinvestEnabled",
+      "label": "Reassign Settled Amount to Ads",
+      "type": "boolean",
+      "value": true
+    }
+  ]
+}

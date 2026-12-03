@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Community Helper &amp; Smart Proximity Assistance" data-asset-id="VIS-PILOT-008" data-template="pilot-community-helper" data-stage="0" data-locale="en">
+  <rect width="960" height="540" fill="#FFFFFF" />
+  <text x="36" y="40" fill="#0A192F" font-size="19" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" data-i18n-key="help.title">Community Helper &amp; Smart Proximity Assistance</text>
+  <text x="924" y="40" text-anchor="end" fill="#059669" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">DECENTRALIZED FREE AID · NO MANDATORY INTERMEDIARY</text>
+  <rect x="36" y="72" width="524" height="352" rx="16" fill="#F8FAFC" stroke="#E2E8F0" />
+  <g id="help-route-corridor" data-adinci-element="help-route-corridor" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <path d="M 76 376 C 180 310, 290 250, 514 134" fill="none" stroke="#0066FF" stroke-opacity="0.14" stroke-width="60" stroke-linecap="round" />
+    <path d="M 76 376 C 180 310, 290 250, 514 134" fill="none" stroke="#0066FF" stroke-width="3.5" class="adinci-dash-flow" />
+    <rect x="64" y="92" width="218" height="34" rx="8" fill="#0A192F" />
+    <text x="173" y="113" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">ROUTE DETOUR MATCH: +10 MIN</text>
+  </g>
+  <g id="help-privacy-shield" data-adinci-element="help-privacy-shield" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <circle cx="306" cy="252" r="66" fill="#059669" fill-opacity="0.1" stroke="#00A3FF" stroke-width="2.2" stroke-dasharray="6 4" />
+    <text x="306" y="336" text-anchor="middle" fill="#047857" font-size="11" font-weight="700" data-i18n-key="help.privacy">Privacy Shield — Approximate Public Location</text>
+  </g>
+  <g id="help-case-pin" data-adinci-element="help-case-pin" class="adinci-el adinci-el-focused" style="opacity:1;cursor:pointer">
+    <circle cx="306" cy="252" r="22" fill="#059669" stroke="#00A3FF" stroke-width="2.2" />
+    <text x="306" y="257" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">AID</text>
+  </g>
+  <g id="help-volunteer-car" data-adinci-element="help-volunteer-car" class="adinci-el" transform="translate(148, 336)" style="opacity:0.8;cursor:pointer">
+    <circle cx="0" cy="0" r="14" fill="#0066FF" stroke="#FFFFFF" stroke-width="2.5" />
+    <rect x="-54" y="18" width="108" height="22" rx="6" fill="#0066FF" />
+    <text x="0" y="33" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Matched Helper</text>
+  </g>
+  <g id="help-clinic-node" data-adinci-element="help-clinic-node" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="394" y="162" width="144" height="58" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" />
+    <text x="410" y="185" fill="#0284C7" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">VET CLINIC</text>
+    <text x="410" y="205" fill="#0A192F" font-size="12" font-weight="700">Case Accepted ✓</text>
+  </g>
+  <g id="help-goals-panel" data-adinci-element="help-goals-panel" class="adinci-el" style="opacity:0.8;cursor:pointer">
+    <rect x="582" y="72" width="342" height="352" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+    <text x="604" y="102" fill="#0066FF" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">GOAL-BASED ASSISTANCE (3 INDEPENDENT GOALS)</text>
+    <text x="604" y="126" fill="#0A192F" font-size="15" font-weight="700">Injured Animal Rescue Case</text>
+    <rect x="604" y="144" width="298" height="62" rx="10" fill="#ECFDF5" stroke="#A7F3D0" />
+    <text x="620" y="168" fill="#047857" font-size="12" font-weight="700" data-i18n-key="help.goal_transport">Goal 1: Volunteer Transport</text>
+    <text x="620" y="190" fill="#065F46" font-size="11" font-family="JetBrains Mono, monospace">Status: Open · Route Match Active</text>
+    <rect x="604" y="218" width="298" height="62" rx="10" fill="#EFF6FF" stroke="#BFDBFE" />
+    <text x="620" y="242" fill="#0066FF" font-size="12" font-weight="700" data-i18n-key="help.goal_vet">Goal 2: Clinic Acceptance</text>
+    <text x="620" y="264" fill="#1E3A8A" font-size="11" font-family="JetBrains Mono, monospace">Status: Searching Nearby Clinics</text>
+    <rect x="604" y="292" width="298" height="106" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="620" y="316" fill="#0A192F" font-size="12" font-weight="700">Goal 3: Direct Off-Platform Support</text>
+    <text x="620" y="338" fill="#0066FF" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">Confirmed: TND 1,450 / 2,000 (73%)</text>
+    <rect x="620" y="350" width="266" height="10" rx="5" fill="#E2E8F0" />
+    <rect x="620" y="350" width="194" height="10" rx="5" fill="#059669" />
+    <text x="620" y="382" fill="#64748B" font-size="10.5">Paid directly to clinic · ADINCI holds zero funds</text>
+  </g>
+  <rect x="36" y="446" width="888" height="64" rx="12" fill="#FFFBEB" stroke="#FCD34D" />
+  <text x="58" y="472" fill="#92400E" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">SAFETY &amp; SYNCHRONIZATION RULE</text>
+  <text x="58" y="494" fill="#78350F" font-size="12">Emergencies prioritize official ambulance / civil protection · Closing updates Living Map &amp; detail page together</text>
+</svg>
